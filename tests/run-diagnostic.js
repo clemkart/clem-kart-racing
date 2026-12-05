@@ -120,6 +120,36 @@ check('page : la phrase de lancement vient de la config (prix et dernier jour)',
 check('page : jamais de prix barre, de « au lieu de » ni de pourcentage pour le plan', !/au lieu|%|barr/i.test(phrase) && !/<(s|del|strike)\b|line-through/i.test(SCRIPT_DIAG) && !/line-through/.test(fs.readFileSync(path.join(SITE, 'assets', 'page-diagnostic.css'), 'utf8')) && !/au lieu de ' \+ esc\(O\.prix\)/.test(SCRIPT_DIAG));
 check('script : le prix affiche bascule tout seul a la date de fin', /function lancementEnCours\(\)/.test(SCRIPT_DIAG) && /Date\.now\(\) < fin/.test(SCRIPT_DIAG) && /lancement \? O\.lancementPrix : O\.prix/.test(SCRIPT_DIAG));
 
+// ---------- 4 quater. Les accroches : les memes mots partout (decision du 05/12/2026) ----------
+// Le titre d une offre dit le benefice (config accroches), la ligne au-dessus ou en dessous dit ce qu est le produit.
+// (Ce controle tourne apres le 4 bis : il relit LIENS, defini plus bas, au moment de l appel.)
+function controlerAccroches() {
+  console.log('\n=== test:diagnostic, controle 4 quater : accroches');
+  const ACC = OFFRES.accroches || {};
+  const lireSite = (f) => fs.readFileSync(path.join(SITE, f), 'utf8');
+  const sansCommentaires = (t) => t.replace(/<!--[\s\S]*?-->/g, '');
+  const LIENS_ACC = lireSite('liens/index.html');
+  check('accroches : livre, diagnostic, analyse, journee, toutes renseignees', ['livre', 'diagnostic', 'analyse', 'journee'].every((k) => typeof ACC[k] === 'string' && ACC[k].length > 10));
+  const TEXTE_ACC = ['livre', 'diagnostic', 'analyse', 'journee'].map((k) => ACC[k]).join(' ');
+  check('accroches : ni tiret long, ni emoji, ni coach, entraineur, moniteur, ni « matos »', !new RegExp('[' + String.fromCharCode(0x2013, 0x2014) + ']').test(TEXTE_ACC) && !/[\u{1F000}-\u{1FAFF}]/u.test(TEXTE_ACC) && !/(?<![\p{L}])(coach|coaching|entra[iî]neur|moniteur|matos)(?![\p{L}])/iu.test(TEXTE_ACC));
+  const ACCUEIL = lireSite('index.html');
+  check('page de liens : les trois offres portent leur accroche', ['livre', 'diagnostic', 'journee'].every((k) => LIENS_ACC.includes('{{accroches.' + k + '}}')));
+  check('accueil : les trois offres portent leur accroche en titre', ['livre', 'analyse', 'journee'].every((k) => new RegExp('<h3 [^>]*>\\{\\{accroches\\.' + k + '\\}\\}</h3>').test(ACCUEIL)));
+  check('page /livre : le titre est l accroche du livre', /<h1 class="vente-titre"[^>]*>\{\{accroches\.livre\}\}<\/h1>/.test(lireSite('livre/index.html')));
+  check('consulting : le titre est l accroche de la journee', /<h1 class="consulting-titre">\{\{accroches\.journee\}\}<\/h1>/.test(lireSite('consulting/index.html')));
+  check('diagnostic : le premier ecran porte l accroche du diagnostic', /data-accroche="\{\{accroches\.diagnostic\}\}"/.test(lireSite('diagnostic/index.html')) && /txt\(O\.accroche/.test(lireSite('assets/diagnostic.js')));
+  const titreGuide = (lireSite('guide/index.html').match(/<h1 id="hero-titre">([\s\S]*?)<\/h1>/) || ['', ''])[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  check('page /guide : un espace separe les deux lignes du titre (lecteurs d ecran)', !/dixièmessans/.test(titreGuide));
+  check('page /guide : le titre (decoupe en lignes) dit exactement l accroche du livre', titreGuide === ACC.livre, titreGuide);
+  const PAGES_VENTE_ACC = ['index.html', 'guide/index.html', 'livre/index.html', 'analyse/index.html', 'consulting/index.html', 'marques/index.html', '404.html',
+    'extrait-guide.html', 'tableur-reglages.html', 'merci-guide/index.html', 'merci-guide-lecteur/index.html', 'merci-onboard/index.html', '_partials/footer.html'];
+  // « guide » suivi d un point n est garde que dans le code ({{guide.titre}}) : « le guide. » en fin de phrase est attrape
+  const restants = PAGES_VENTE_ACC.concat(['../site-catalogue/onboard/index.html']).filter((f) => /\b(le|ce|du|ton|un|au)( |&nbsp;)guide\b(?![\w\-\/]|\.\w)(?! des réglages)/i.test(sansCommentaires(lireSite(f))));
+  check('pages de vente : le livre ne s appelle jamais « le guide » (les pages legales gardent leur texte)', restants.length === 0, restants.join(', '));
+  check('le diagnostic gratuit de l accueil et de /analyse mene au nouveau diagnostic, plus a l ancien test', /href="\{\{routes\.diagnostic\}\}\/" data-cta="hero-diagnostic"/.test(ACCUEIL) && /href="\{\{routes\.diagnostic\}\}\/" data-cta="vente-diagnostic"/.test(lireSite('analyse/index.html')));
+}
+controlerAccroches();
+
 // ---------- 4 bis. La page de liens : la carte « Nouveau » et la fenetre d annonce ----------
 console.log('\n=== test:diagnostic, controle 4 bis : page de liens');
 const LIENS = fs.readFileSync(path.join(SITE, 'liens', 'index.html'), 'utf8');

@@ -191,7 +191,7 @@ const phrasesFautives = (texte) => texte.split(/(?<=[.?!])\s+/).filter((p) => MO
     .replace(/<[^>]+>/g, ' ');
   const pageJ = lirePage('site v2', 'consulting', 'index.html');
   check('page : l ancien dossier journee-piste n existe plus (sinon la 301 est ignoree)', !fs.existsSync(path.join(RACINE, 'site v2', 'journee-piste')));
-  check('page : titre lu dans la config, aucun prix affiche (estimation par email, decision du 13/10)', pageJ.includes('<h1>{{journee.titre}}</h1>') && !pageJ.includes('{{journee.prix') && /Sur estimation/.test(pageJ));
+  check('page : nom de l offre et accroche lus dans la config, aucun prix affiche (estimation par email, decision du 13/10)', pageJ.includes('<p class="mono consulting-sur">{{journee.titre}}</p>') && pageJ.includes('<h1 class="consulting-titre">{{accroches.journee}}</h1>') && !pageJ.includes('{{journee.prix') && /Sur estimation/.test(pageJ));
   check('page : aucun prix ni delai en dur (150 €, 24 h)', !/150\s*(€|euros)/.test(pageJ) && !/\b24\s*h\b/.test(texteVisible(pageJ)));
   check('page : bouton principal « Demander une date » vers le formulaire de la page', /<a class="bouton bouton-principal" href="#demande"[^>]*>Demander une date<\/a>/.test(pageJ) && pageJ.includes('id="demande"'));
   const formJ = (pageJ.match(/<form[\s\S]*?<\/form>/) || [''])[0];

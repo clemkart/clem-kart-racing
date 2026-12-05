@@ -190,3 +190,13 @@
 
 /* Un chiffre et son unite ne se separent jamais en fin de ligne */
 .page-demande .insecable { white-space: nowrap; }
+
+/* Consulting (05/12/2026) : le titre est l accroche (une phrase), le nom de l offre passe au-dessus en petit.
+   Taille plus basse que le titre court d avant, lignes equilibrees, jamais la colonne etroite de 5 em. */
+.consulting-sur {
+  margin: 0 0 var(--e-3); max-width: none;
+  font-size: var(--t-micro); letter-spacing: 0.08em; text-transform: uppercase; color: var(--texte-2);
+}
+body:not(#v) .hero-bande-titre h1.consulting-titre {
+  font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.5rem); line-height: 1.02; max-width: 15em; text-wrap: balance;
+}

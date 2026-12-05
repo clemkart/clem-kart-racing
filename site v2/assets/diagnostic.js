@@ -105,7 +105,7 @@ function envoyer(piege) {
 var VUES = {
   accueil: function () {
     return '<section class="ecran accueil"><p class="marque"><a href="' + esc(O.accueil) + '">Clem Kart Racing</a> · Diagnostic de pilotage</p><div class="vitrine vr">' + meca() + '</div>' +
-      '<h1 class="display">Où peux-tu gagner du temps ?</h1>' +
+      '<h1 class="display">' + txt(O.accroche || 'Où peux-tu gagner du temps ?') + '</h1>' +
       '<p class="chapo">Je te pose ' + N + ' questions sur ta façon de piloter, dans l’ordre d’un virage. À la fin, tu repars avec <strong>tes 3 premiers points à travailler</strong>. C’est gratuit.</p>' +
       '<ul class="puces"><li>4 minutes</li><li>Sans jugement</li><li>Résultat tout de suite</li></ul>' +
       '<button type="button" class="bouton bouton-principal bouton-large" data-suite>Commencer</button>' +

@@ -3,10 +3,10 @@
 <head>
 {{partial:head}}
 {{partial:mouvement}}
-<title>Extrait gratuit du guide karting · Clem Kart Racing</title>
+<title>Extrait gratuit du livre de pilotage karting · Clem Kart Racing</title>
 <meta name="description" content="{{extrait.promesse_courante}}. Gratuit, par email.">
 <link rel="canonical" href="{{sites.url}}/extrait-guide.html">
-<meta property="og:title" content="Extrait gratuit du guide karting · Clem Kart Racing">
+<meta property="og:title" content="Extrait gratuit du livre de pilotage karting · Clem Kart Racing">
 <meta property="og:description" content="{{extrait.promesse_courante}}. Gratuit, par email.">
 <meta property="og:url" content="{{sites.url}}/extrait-guide.html">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 </head>
 <body class="page-extrait">
 <!-- Menu reduit des pages de capture : le symbole, le nom et le retour au site, rien d autre.
-     Aucun prix ni lien vers le guide avant l email : la bande « Le guide complet » plus bas le presente apres la valeur.
+     Aucun prix ni lien vers le livre avant l email : la bande « Le livre complet » plus bas le presente apres la valeur.
      Bord bas : la barre de secteurs (progression de la lecture), comme la navigation commune. -->
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="nav nav-reduite nav-capture">
@@ -32,7 +32,7 @@
 
 <main id="contenu" data-trajectoire>
 
-  <!-- Ecran 1 (direction V5, 5.4) : le formulaire et la carte du circuit du guide.
+  <!-- Ecran 1 (direction V5, 5.4) : le formulaire et la carte du circuit du livre.
        Colonnes 1 a 6 : libelle, titre, chapo, formulaire. Colonnes 8 a 12 : le circuit (13 chapitres, 13 virages),
        le trace rouge file du depart jusqu au dernier chapitre offert, qui s allume (version lue dans la config).
        En bas : la ligne de depart, d ou part la trajectoire de la page. -->
@@ -40,7 +40,7 @@
     <div class="conteneur extrait-hero-grille">
       <div class="extrait-hero-texte">
         <p class="libelle" data-entree="texte" data-t="0">Gratuit, par email</p>
-        <h1 id="titre-extrait" class="extrait-titre" data-entree="titre" data-t="0" data-duree="800">L’extrait du guide, gratuit</h1>
+        <h1 id="titre-extrait" class="extrait-titre" data-entree="titre" data-t="0" data-duree="800">L’extrait du livre, gratuit</h1>
         <p class="chapo" data-entree="texte" data-t="180">{{extrait.promesse_courante}}. À tester à ta prochaine session.</p>
 
         <!-- Sans JavaScript, le formulaire poste vers la fonction, qui renvoie sur #envoye -->
@@ -72,7 +72,7 @@
             <h2>C’est envoyé</h2>
             <p>Regarde ta boîte, et les spams.</p>
             <p>Le tableur est dans le même email.</p>
-            <p><a class="lien-texte" href="{{routes.guide}}#feuilleter" data-cta="extrait-apres">En attendant l’email, feuillette 4 pages du guide</a></p>
+            <p><a class="lien-texte" href="{{routes.guide}}#feuilleter" data-cta="extrait-apres">En attendant l’email, feuillette 4 pages du livre</a></p>
           </div>
         </form>
       </div>
@@ -123,12 +123,12 @@
         <article class="extrait-bloc reveal">
           <div class="filet-apex" aria-hidden="true"></div>
           <h3 class="extrait-bloc-titre">L’introduction complète</h3>
-          <p>Pourquoi tu stagnes malgré les heures de roulage. Le guide part d’une idée simple : un kart n’a pas besoin d’être forcé, il a besoin d’être compris. L’introduction pose cette grille de lecture.</p>
+          <p>Pourquoi tu stagnes malgré les heures de roulage. Le livre part d’une idée simple : un kart n’a pas besoin d’être forcé, il a besoin d’être compris. L’introduction pose cette grille de lecture.</p>
         </article>
         <article class="extrait-bloc extrait-bloc-droite reveal" style="--i: 1">
           <div class="filet-apex" aria-hidden="true"></div>
           <h3 class="extrait-bloc-titre">Chapitre <span class="chiffre-titre">04</span> : le freinage dégressif</h3>
-          <p>Un chapitre entier, tel qu’il est dans le guide. Pourquoi la façon dont tu relâches le frein compte plus que la façon dont tu appuies. Et pourquoi c’est le dégressif qui décide si le kart pivote.</p>
+          <p>Un chapitre entier, tel qu’il est dans le livre. Pourquoi la façon dont tu relâches le frein compte plus que la façon dont tu appuies. Et pourquoi c’est le dégressif qui décide si le kart pivote.</p>
         </article>
       </div>
 
@@ -150,7 +150,7 @@
       <div class="extrait-honnete reveal">
         <div class="filet-apex" aria-hidden="true"></div>
         <p>Pas de réglage de carburation, pas de promesse de chrono.</p>
-        <p>Tu reçois un email tout de suite, puis un seul rappel sur le guide.</p>
+        <p>Tu reçois un email tout de suite, puis un seul rappel sur le livre.</p>
         <p>Désinscription à chaque email.</p>
       </div>
     </div>
@@ -161,25 +161,25 @@
     <div id="envoye" class="notice notice-ok extrait-envoye" role="status">
       <p>Envoyé. Regarde ta boîte mail.</p>
       <p>Si tu ne vois rien, regarde dans Promotions ou dans les spams.</p>
-      <p><a class="lien-texte" href="{{routes.guide}}#feuilleter" data-cta="extrait-apres">En attendant l’email, feuillette 4 pages du guide</a></p>
+      <p><a class="lien-texte" href="{{routes.guide}}#feuilleter" data-cta="extrait-apres">En attendant l’email, feuillette 4 pages du livre</a></p>
     </div>
   </div>
 
-  <!-- Le guide complet : la seule bande de la page (grille de telemetrie), le prix arrive ici seulement.
+  <!-- Le livre complet : la seule bande de la page (grille de telemetrie), le prix arrive ici seulement.
        La page 1 du PDF posee en objet, inclinee de 3 degres, se redresse au survol. -->
   <section class="section section-fond-2 filet-haut filet-bas extrait-guide" aria-labelledby="titre-guide-complet">
     <div class="conteneur grille extrait-guide-grille grille-telemetrie">
       <div class="col-2 extrait-guide-objet">
         <a class="planche" href="{{routes.guide}}" data-cta="extrait-planche">
-          <img src="/guide/page-01.png" width="640" height="906" loading="lazy" decoding="async" alt="Première page du guide «&nbsp;{{guide.titre}}&nbsp;» : le sommaire des {{guide.chapitres}} chapitres">
+          <img src="/guide/page-01.png" width="640" height="906" loading="lazy" decoding="async" alt="Première page du livre «&nbsp;{{guide.titre}}&nbsp;» : le sommaire des {{guide.chapitres}} chapitres">
         </a>
       </div>
       <div class="col-6 col-depart-3 extrait-guide-texte">
-        <h2 id="titre-guide-complet" data-virage="d">Le guide complet</h2>
+        <h2 id="titre-guide-complet" data-virage="d">Le livre complet</h2>
         <p class="chapo">Tu veux la méthode entière, les <span class="insecable">{{guide.chapitres}}</span> chapitres, dans l’ordre ?</p>
       </div>
       <div class="col-3 col-depart-10 extrait-guide-action reveal">
-        <a class="bouton bouton-fantome bouton-large" href="{{routes.guide}}" data-cta="extrait-guide">Le guide complet <span class="chrono">{{guide.prix_affiche}}</span></a>
+        <a class="bouton bouton-fantome bouton-large" href="{{routes.guide}}" data-cta="extrait-guide">Le livre complet <span class="chrono">{{guide.prix_affiche}}</span></a>
         <span class="bouton-sous">Livre digital de <span class="insecable">{{guide.pages}} pages</span>. Garantie <span class="insecable">{{garantie_jours}} jours</span> en plus de tes droits légaux.</span>
       </div>
     </div>

@@ -23,7 +23,7 @@
 </head>
 <body class="page-tableur">
 <!-- Menu reduit des pages de capture : le symbole, le nom et le retour au site, rien d autre.
-     Aucun prix ni lien vers le guide avant l email : la bande « Le guide complet » plus bas le presente apres la valeur.
+     Aucun prix ni lien vers le livre avant l email : la bande « Le livre complet » plus bas le presente apres la valeur.
      Bord bas : la barre de secteurs (progression de la lecture). -->
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="nav nav-reduite nav-capture">
@@ -68,7 +68,7 @@
             <h2>C’est envoyé</h2>
             <p>Regarde ta boîte, et les spams.</p>
             <p>Le tableur est en pièce jointe.</p>
-            <p><a class="lien-texte" href="{{routes.guide}}#feuilleter" data-cta="tableur-apres">En attendant l’email, feuillette 4 pages du guide</a></p>
+            <p><a class="lien-texte" href="{{routes.guide}}#feuilleter" data-cta="tableur-apres">En attendant l’email, feuillette 4 pages du livre</a></p>
           </div>
         </form>
       </div>
@@ -90,7 +90,7 @@
     <div id="envoye" class="notice notice-ok tableur-envoye" role="status">
       <p>Envoyé. Regarde ta boîte mail.</p>
       <p>Si tu ne vois rien, regarde dans Promotions ou dans les spams.</p>
-      <p><a class="lien-texte" href="{{routes.guide}}#feuilleter" data-cta="tableur-apres">En attendant l’email, feuillette 4 pages du guide</a></p>
+      <p><a class="lien-texte" href="{{routes.guide}}#feuilleter" data-cta="tableur-apres">En attendant l’email, feuillette 4 pages du livre</a></p>
     </div>
   </div>
 
@@ -126,22 +126,22 @@
       <div class="tableur-honnete reveal">
         <div class="filet-apex" aria-hidden="true"></div>
         <p>Des points de départ à adapter à ton kart, pas des réglages miracles. Aucun conseil de carburation.</p>
-        <p>Tu reçois un email tout de suite, puis un seul rappel sur le guide.</p>
+        <p>Tu reçois un email tout de suite, puis un seul rappel sur le livre.</p>
         <p>Désinscription à chaque email.</p>
       </div>
     </div>
   </section>
 
-  <!-- Le guide complet : bande de telemetrie, prix depuis la config, bouton vers /guide -->
+  <!-- Le livre complet : bande de telemetrie, prix depuis la config, bouton vers /guide -->
   <section class="section section-fond-2 filet-haut filet-bas tableur-guide-bande" aria-labelledby="titre-tableur-guide">
     <div class="conteneur grille-telemetrie">
       <div class="grille tableur-guide">
         <div class="col-7">
-          <h2 id="titre-tableur-guide" data-virage="d">Le guide complet</h2>
-          <p class="tableur-guide-texte">Le tableur note ce que tu changes. Le guide «&nbsp;{{guide.titre}}&nbsp;» explique pourquoi ça marche : {{guide.chapitres}} chapitres, {{guide.pages}} pages.</p>
+          <h2 id="titre-tableur-guide" data-virage="d">Le livre complet</h2>
+          <p class="tableur-guide-texte">Le tableur note ce que tu changes. Le livre «&nbsp;{{guide.titre}}&nbsp;» explique pourquoi ça marche : {{guide.chapitres}} chapitres, {{guide.pages}} pages.</p>
         </div>
         <div class="col-5 tableur-guide-action reveal">
-          <a class="bouton bouton-fantome bouton-large" href="{{routes.guide}}" data-cta="tableur-guide">Le guide complet <span class="chrono">{{guide.prix_affiche}}</span></a>
+          <a class="bouton bouton-fantome bouton-large" href="{{routes.guide}}" data-cta="tableur-guide">Le livre complet <span class="chrono">{{guide.prix_affiche}}</span></a>
           <span class="bouton-sous">{{textes.sous_bouton_guide}}.</span>
           <p class="mt-4"><a class="lien-texte" href="{{routes.extrait_page}}" data-cta="tableur-extrait">{{extrait.appel_courant}}</a></p>
         </div>

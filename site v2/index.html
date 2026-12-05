@@ -54,7 +54,7 @@
         </p>
         <div class="affiche-actions" data-entree="texte">
           <a class="bouton bouton-principal" href="{{routes.guide}}" data-cta="hero" data-aimant>Voir le livre <span class="chrono">{{guide.prix_affiche}}</span></a>
-          <p class="affiche-sous"><a class="lien-texte" href="{{routes.onboard}}" data-cta="hero-diagnostic">Ou commence par le diagnostic gratuit : 7 questions, 2 minutes, sans email</a></p>
+          <p class="affiche-sous"><a class="lien-texte" href="{{routes.diagnostic}}/" data-cta="hero-diagnostic">Ou commence par le diagnostic gratuit : découvre où tu perds du temps, en 4 minutes</a></p>
         </div>
       </div>
       <div class="depart" aria-hidden="true" data-entree="depart"><span class="depart-s1">S1</span><span class="damier"></span><span class="depart-trait"></span></div>
@@ -62,7 +62,7 @@
   </section>
 
   <!-- Ecran 2 : la bande de chronometrage. Chaque chiffre vient de la config et a sa source
-       (audience : export Meta ; lecteurs : ventes du guide). Compteurs a la premiere apparition, sur les quantites
+       (audience : export Meta ; lecteurs : ventes du livre). Compteurs a la premiere apparition, sur les quantites
        seulement (vues, lecteurs) : une annee ou une anciennete ne defile jamais comme un compteur. -->
   <section class="faits" aria-label="Qui parle">
     <div class="conteneur">
@@ -70,14 +70,14 @@
         <li><span class="preuve-chiffre">{{faits.anciennete}}</span></li>
         <li><span class="preuve-chiffre">{{faits.titre_court}}</span></li>
         <li><span class="preuve-chiffre" data-compteur>{{audience.vues_affiche}} vues</span> <span class="preuve-detail">sur {{audience.reels}} Reels Instagram, {{audience.periode}}</span></li>
-        <li><span class="preuve-chiffre" data-compteur>{{lecteurs.affiche}} lecteurs</span> <span class="preuve-detail">du guide</span></li>
+        <li><span class="preuve-chiffre" data-compteur>{{lecteurs.affiche}} lecteurs</span> <span class="preuve-detail">du livre</span></li>
       </ul>
     </div>
   </section>
 
   <!-- Ecran 3 : trois plans. Sur ordinateur, le visuel de chaque offre reste colle pendant que son texte defile,
        puis le suivant prend la place. Un rouge par ecran : quand on compare les offres, le bouton rouge du premier
-       ecran est loin ; le guide (le produit principal, l achat immediat) a donc le sien, les deux autres restent en contour. -->
+       ecran est loin ; le livre (le produit principal, l achat immediat) a donc le sien, les deux autres restent en contour. -->
   <section class="section offres" data-scene="offres" aria-labelledby="offres-titre">
     <div class="conteneur">
       <h2 id="offres-titre" class="offres-titre" data-virage="g">Trois façons de travailler avec moi</h2>
@@ -89,15 +89,16 @@
             <a class="offre-cadre offre-cadre-objet" href="{{routes.guide}}" tabindex="-1" aria-hidden="true" data-volet="article" data-relief="article">
               <picture>
                 <source type="image/webp" srcset="/guide/couverture-640.webp 640w, /guide/couverture-1280.webp 1280w" sizes="(min-width: 1100px) 340px, 64vw">
-                <img class="objet" src="/guide/couverture-640.png" srcset="/guide/couverture-640.png 640w, /guide/couverture-1280.png 1280w" sizes="(min-width: 1100px) 340px, 64vw" width="640" height="906" alt="Couverture du guide {{guide.titre}}, par {{marque.auteur}}" loading="lazy" decoding="async">
+                <img class="objet" src="/guide/couverture-640.png" srcset="/guide/couverture-640.png 640w, /guide/couverture-1280.png 1280w" sizes="(min-width: 1100px) 340px, 64vw" width="640" height="906" alt="Couverture du livre {{guide.titre}}, par {{marque.auteur}}" loading="lazy" decoding="async">
               </picture>
             </a>
           </div>
           <div class="offre-texte">
-            <h3 id="offre-guide-titre">Le livre de pilotage : {{guide.titre}}</h3>
+            <p class="offre-sur">Livre digital de pilotage · {{guide.titre}}</p>
+            <h3 id="offre-guide-titre">{{accroches.livre}}</h3>
             <p>
               Tu sais faire un bon tour. Tu ne sais pas encore pourquoi il était bon.<br>
-              Ce guide t’explique ce qui produit la vitesse dans un kart : les mains, le frein, la rotation, la remise de gaz, le grip.<br>
+              Ce livre t’explique ce qui produit la vitesse dans un kart : les mains, le frein, la rotation, la remise de gaz, le grip.<br>
               Tu lis ce soir. Tu testes à ta prochaine session.
             </p>
             <ul class="offre-faits reveal" aria-label="Ce que tu reçois">
@@ -122,7 +123,8 @@
             </a>
           </div>
           <div class="offre-texte">
-            <h3 id="offre-debrief-titre">L’analyse de ton onboard</h3>
+            <p class="offre-sur">{{debrief.titre}} · livrée sous {{delais.debrief_h}} h</p>
+            <h3 id="offre-debrief-titre">{{accroches.analyse}}</h3>
             <p>
               Tu m’envoies une vidéo que tu as déjà.<br>
               Je la regarde tour par tour et je te renvoie une vidéo commentée, tes 3 priorités et un seul objectif pour ta prochaine sortie.<br>
@@ -150,7 +152,8 @@
             </a>
           </div>
           <div class="offre-texte">
-            <h3 id="offre-journee-titre">{{journee.titre}}</h3>
+            <p class="offre-sur">{{journee.titre}} · sur ton circuit</p>
+            <h3 id="offre-journee-titre">{{accroches.journee}}</h3>
             <p>
               Une journée sur mesure, sur ton circuit, pour ton pilotage.<br>
               Je te regarde rouler, je lis tes chronos et ton onboard. Entre chaque session, on corrige une chose à la fois.<br>
@@ -184,11 +187,11 @@
         </blockquote>
         <blockquote class="quote-colonne reveal" style="--i: 1">
           <p>« Franchement, c’est hyper bien fait. Bravo. Et je pense encore lire les exos, c’est une super idée. »</p>
-          <footer class="mono">Lecteur du guide</footer>
+          <footer class="mono">Lecteur du livre</footer>
         </blockquote>
         <blockquote class="quote-colonne reveal" style="--i: 2">
           <p>« Vraiment neuf, ça fait du bien à lire. Les concepts sont bien expliqués et c’est applicable rapidement. »</p>
-          <footer class="mono">Lecteur du guide</footer>
+          <footer class="mono">Lecteur du livre</footer>
         </blockquote>
       </div>
       <p class="mention quotes-mention">Sans étoiles, sans note. Ce sont des messages reçus, pas des avis notés.</p>

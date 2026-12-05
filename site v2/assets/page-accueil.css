@@ -234,3 +234,12 @@
   .portes a:hover .porte-fleche { transform: none; }
   .offre:hover .offre-cadre img { scale: 1; }
 }
+
+/* Titres de vente (05/12/2026) : le titre de l offre dit le benefice (config accroches),
+   cette petite ligne au-dessus dit ce qu est le produit. */
+body:not(#v) .offre-texte .offre-sur {
+  margin: 0 0 var(--e-3); max-width: none;
+  font-family: var(--police-mono); font-stretch: var(--largeur-mono); font-weight: var(--graisse-normal);
+  font-size: var(--t-micro); line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texte-2);
+}
+.offre-texte h3 { text-wrap: balance; }

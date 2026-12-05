@@ -587,7 +587,7 @@ summary::after{display:grid;place-items:center;width:30px;height:30px;border-rad
         <div class="kick">Je préfère être honnête</div>
         <div class="qtxt" id="stoptitle"></div>
         <p class="qhint" id="stoptext"></p>
-        <div class="btw"><a class="btp" id="guideSortie" href="{{sites.site1}}{{routes.guide}}?utm_source=site2&amp;utm_medium=onboard&amp;utm_campaign=sortie" data-extrait-href="{{sites.site1}}{{routes.extrait}}?utm_source=site2&amp;utm_medium=onboard&amp;utm_campaign=sortie" data-extrait-label="{{extrait.appel_courant}}">Voir le guide <span class="px">{{guide.prix_affiche}}</span></a>
+        <div class="btw"><a class="btp" id="guideSortie" href="{{sites.site1}}{{routes.guide}}?utm_source=site2&amp;utm_medium=onboard&amp;utm_campaign=sortie" data-extrait-href="{{sites.site1}}{{routes.extrait}}?utm_source=site2&amp;utm_medium=onboard&amp;utm_campaign=sortie" data-extrait-label="{{extrait.appel_courant}}">Voir le livre <span class="px">{{guide.prix_affiche}}</span></a>
           <div class="btnote" id="guideNote">{{lecteurs.phrase}}<br>{{textes.garantie_courte}}</div></div>
         <div class="qnav"><button type="button" class="prev" data-act="back">Revenir en arrière</button><span></span></div>
       </div>
@@ -662,7 +662,7 @@ summary::after{display:grid;place-items:center;width:30px;height:30px;border-rad
           <h2>{{marque.auteur}}</h2>
           <p>Pas de mécano, pas de team. J'ai tout appris seul&nbsp;: des essais, des erreurs, et beaucoup de sessions à ne pas comprendre pourquoi le tour d'avant était meilleur.</p>
           <p><strong>Tu en es exactement là.</strong> La différence, c'est que j'ai fini par trouver les mots pour décrire ce que fait le kart. Ces mots, je te les donne sur tes images.</p>
-          <p class="faits">{{faits.ligne}}<br>{{lecteurs.phrase}} pour le guide.</p>
+          <p class="faits">{{faits.ligne}}<br>{{lecteurs.phrase}} pour le livre.</p>
         </div>
       </div>
     </div>
@@ -687,7 +687,7 @@ summary::after{display:grid;place-items:center;width:30px;height:30px;border-rad
         </ul>
         <div class="bump">
           <div class="bt">Option au moment du paiement</div>
-          <p>J'ajoute le guide complet ({{guide.pages}} pages) à <strong>{{debrief.option_guide.prix_affiche}}</strong> au lieu de {{guide.prix_affiche}}, pour travailler entre deux sessions ce que le débrief va te montrer.</p>
+          <p>J'ajoute le livre complet ({{guide.pages}} pages) à <strong>{{debrief.option_guide.prix_affiche}}</strong> au lieu de {{guide.prix_affiche}}, pour travailler entre deux sessions ce que le débrief va te montrer.</p>
         </div>
         <div class="guar"><div><h3>Garantie {{garantie_jours}}&nbsp;jours, en plus de tes droits légaux</h3><p>Elle court à partir de la réception de ta vidéo commentée. Si le débrief ne t'apporte rien, tu m'écris dans les {{garantie_jours}}&nbsp;jours et je te rembourse. Sans justification.</p></div></div>
         <div class="btw"><a class="btp cta" data-cta="prix" href="{{sites.site1}}{{debrief.aller}}?locale=fr">Envoyer ma vidéo <span class="px">{{debrief.prix_affiche}}</span></a><div class="btnote">Paiement sécurisé par Stripe</div><p class="cgv">En commandant, tu acceptes les <a href="{{sites.site1}}{{routes.cgv}}">CGV</a>.</p></div>
@@ -703,7 +703,7 @@ summary::after{display:grid;place-items:center;width:30px;height:30px;border-rad
       <details><summary>Et si ça ne change rien à mes chronos&nbsp;?</summary><p>Je ne vais pas te promettre un chiffre&nbsp;: personne d'honnête ne peut le faire. Ce que je te promets, c'est que tu repartiras en sachant exactement quoi travailler à ta prochaine sortie. Et si le débrief ne t'apporte rien, tu m'écris dans les {{garantie_jours}}&nbsp;jours et je te rembourse. C'est en plus de tes droits légaux.</p></details>
       <details><summary>Quelle vidéo je dois envoyer&nbsp;?</summary><p>Il me faut une image où l'on voit la piste et <strong>ce que tu fais</strong> avec le volant et les pédales. Le mieux, c'est une caméra fixée sur le <strong>radiateur</strong>&nbsp;: c'est exactement ce qu'elle montre. Sur le <strong>casque</strong>, ça marche aussi. En revanche, <strong>oublie le baudrier</strong>&nbsp;: une caméra sur la poitrine ne montre que le bitume qui défile, et je ne vois rien de ton pilotage. Si ta vidéo est inexploitable, je te le dis avant de commencer et je te rembourse.</p></details>
       <details><summary>Je ne roule pas souvent. Ça vaut le coup&nbsp;?</summary><p>C'est justement fait pour ça. Moins tu roules, plus chaque session compte. Arriver avec un objectif précis au lieu de tourner en espérant, c'est ce qui fait bouger le chrono sans rouler davantage. Un pilote qui sort quatre fois dans l'année a plus besoin d'un cap que celui qui roule toutes les semaines.</p></details>
-      <details><summary>Quelle différence avec le guide&nbsp;?</summary><p>Le guide donne la grille de lecture. Le débrief l'applique à tes images. Le guide explique comment ça marche, le débrief te dit ce que toi, tu fais.</p></details>
+      <details><summary>Quelle différence avec le livre&nbsp;?</summary><p>Le livre donne la grille de lecture. Le débrief l'applique à tes images. Le livre explique comment ça marche, le débrief te dit ce que toi, tu fais.</p></details>
       <details><summary>Et si je suis vraiment lent&nbsp;?</summary><p>Alors il y a beaucoup de dixièmes à récupérer, et c'est une bonne nouvelle. Je n'ai aucun intérêt à te juger&nbsp;: mon travail, c'est de trouver où ils sont. Et personne d'autre ne voit ta vidéo sans ton accord.</p></details>
       <details><summary>Comment je t'envoie mon onboard&nbsp;?</summary><p>Tu colles le lien dans le champ prévu au moment du paiement&nbsp;: YouTube en non répertorié ou Google Drive, avec un lien accessible.</p></details>
       <details><summary>Je reçois quoi, et quand&nbsp;?</summary><p>Une vidéo de débrief commentée sur tes images, une fiche avec tes trois priorités et un objectif unique. Par email, sous {{delais.debrief_h}}&nbsp;heures après réception de ta vidéo.</p></details>
@@ -765,7 +765,7 @@ summary::after{display:grid;place-items:center;width:30px;height:30px;border-rad
   var BASE='{{sites.site1}}{{debrief.aller}}';
   var TOTAL=7, cur=0, ans={}, stopped=null, stopAt=0, lastStop=null;
   var stage=document.getElementById('stage'), pg=document.getElementById('pg'), qc=document.getElementById('qc'), qbar=document.getElementById('qbar');
-  // Bouton de la sortie honnete : le guide par defaut, l'extrait gratuit pour la location
+  // Bouton de la sortie honnete : le livre par defaut, l'extrait gratuit pour la location
   var sortie=document.getElementById('guideSortie'), sortieNote=document.getElementById('guideNote');
   var sortieGuide={href:sortie.getAttribute('href'), html:sortie.innerHTML};
   var steps=[].slice.call(stage.querySelectorAll('.step'));
@@ -855,7 +855,7 @@ summary::after{display:grid;place-items:center;width:30px;height:30px;border-rad
     if(kind==='loc'){
       t.textContent='Le débrief n\'est pas fait pour\u00a0toi.';
       x.textContent='En location, le kart change à chaque session\u00a0: châssis, moteur, pneus, pressions. Je passerais mon temps à commenter du matériel au lieu de ton pilotage, et tu paierais pour ça. Commence par l\'extrait gratuit\u00a0: du pilotage pur, sans rien payer.';
-      // Meme conseil que la page du guide : en location, l'extrait gratuit, pas d'achat
+      // Meme conseil que la page du livre : en location, l'extrait gratuit, pas d'achat
       sortie.setAttribute('href', sortie.getAttribute('data-extrait-href'));
       sortie.textContent=sortie.getAttribute('data-extrait-label');
       sortieNote.hidden=true;
@@ -864,7 +864,7 @@ summary::after{display:grid;place-items:center;width:30px;height:30px;border-rad
       sortie.setAttribute('href', sortieGuide.href);
       sortie.innerHTML=sortieGuide.html;
       sortieNote.hidden=false;
-      x.textContent='Sans onboard, il n\'y a rien à débriefer. Une caméra d\'occasion suffit largement. Fixe-la sur le radiateur, pour qu\'on voie la piste, ton volant et tes pédales. Évite le baudrier\u00a0: on n\'y voit que le bitume. Filme une session et reviens. En attendant, le guide te donne déjà de quoi travailler.';
+      x.textContent='Sans onboard, il n\'y a rien à débriefer. Une caméra d\'occasion suffit largement. Fixe-la sur le radiateur, pour qu\'on voie la piste, ton volant et tes pédales. Évite le baudrier\u00a0: on n\'y voit que le bitume. Filme une session et reviens. En attendant, le livre te donne déjà de quoi travailler.';
     }
     stopAt=cur;
     lastStop=kind;
