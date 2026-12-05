@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Visuel produit du livre (Stripe)</title>
+<!-- Image carree du produit « livre » pour Stripe (page de paiement et recu) : la nouvelle couverture posee
+     sur le noir du site, un halo rouge derriere. Rendue en 1200 x 1200 par scripts/couverture/generer.js.
+     La couverture est lue dans site v2/guide/couverture-1280.png : generer la couverture d abord. -->
+<style>
+  html, body { margin: 0; }
+  body {
+    position: relative; width: 1200px; height: 1200px; overflow: hidden;
+    background:
+      radial-gradient(46% 40% at 50% 52%, rgba(225, 6, 0, 0.34), rgba(225, 6, 0, 0) 72%),
+      radial-gradient(80% 60% at 100% 0%, rgba(225, 6, 0, 0.12), rgba(225, 6, 0, 0) 70%),
+      #050506;
+  }
+  .livre {
+    position: absolute; left: 50%; top: 50%; width: 700px; height: 991px;
+    transform: translate(-50%, -50%);
+    border-radius: 10px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 60px 120px -30px rgba(0, 0, 0, 0.95), 0 30px 90px -40px rgba(225, 6, 0, 0.7);
+  }
+  .livre img { display: block; width: 100%; height: 100%; }
+  /* Le reflet de vitre, en biais, comme sur le site */
+  .livre::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 74%, rgba(255, 255, 255, 0.04));
+  }
+</style>
+</head>
+<body>
+  <div class="livre"><img src="../../site v2/guide/couverture-1280.png" alt=""></div>
+</body>
+</html>

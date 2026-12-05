@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Couverture du livre</title>
+<!-- Couverture marketing du livre (decision de Clement du 05/12/2026), sur le modele de la version americaine
+     « Find Your Last Second » : le benefice d abord. Un chrono barre en rouge, une fleche, le nouveau chrono en vert.
+     Plus de circuit a 13 virages (il reste sur la premiere page du livre lui-meme).
+     Rendue par scripts/couverture/generer.js en 640 x 906 et 1280 x 1812 (memes dimensions que l ancienne).
+     Les chronos sont une illustration : aucun texte ne promet un gain chiffre. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Semi+Condensed:wght@700&display=block">
+<style>
+  :root {
+    --fond: #1C1C1F;
+    --craie: #F2F0EB;
+    --gris: #8E8E95;
+    --rouge: #D0122B;
+    --rouge-chrono: #EE3340;
+    --vert: #2FD56C;
+  }
+  html, body { margin: 0; }
+  body {
+    position: relative; width: 640px; height: 906px; overflow: hidden;
+    background:
+      radial-gradient(70% 34% at 100% 54%, rgba(208, 18, 43, 0.16), rgba(208, 18, 43, 0) 70%),
+      radial-gradient(60% 30% at 0% 100%, rgba(208, 18, 43, 0.08), rgba(208, 18, 43, 0) 70%),
+      var(--fond);
+    color: var(--craie); font-family: 'Barlow', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Le grain du papier : une trame tres fine, a peine visible */
+  body::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .etiquette {
+    position: absolute; left: 62px; top: 68px; margin: 0;
+    padding: 7px 12px 6px; border: 1px solid var(--rouge);
+    font: 600 9.5px/1 'Barlow', sans-serif; letter-spacing: 0.3em; text-transform: uppercase; color: #D4D3D8;
+  }
+  h1 {
+    position: absolute; left: 59px; top: 128px; margin: 0;
+    font: 700 54px/1.01 'Barlow', sans-serif; letter-spacing: 0.012em; text-transform: uppercase;
+  }
+  h1 span { display: block; }
+  h1 .rouge { color: var(--rouge); }
+
+  /* La phrase sous le titre : l accroche (meme kart, memes pneus) et la promesse d origine du livre */
+  .phrase {
+    position: absolute; left: 62px; top: 322px; width: 470px; margin: 0;
+    font: italic 400 17.5px/1.5 Georgia, 'Times New Roman', serif; color: #CFCED3;
+  }
+  .phrase strong { font-weight: 400; color: var(--craie); }
+
+  /* Le chrono : l ancien temps barre, la fleche, le nouveau temps qui s allume */
+  .chrono {
+    position: absolute; left: 56px; top: 488px;
+    display: flex; align-items: center; gap: 20px;
+    font: 700 104px/1 'Barlow Semi Condensed', sans-serif; letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .avant { position: relative; color: var(--rouge-chrono); }
+  .avant::after {
+    content: ''; position: absolute; left: -6px; right: -8px; top: 50%; height: 7px; margin-top: -2px;
+    background: var(--rouge-chrono); border-radius: 4px; transform: rotate(-11deg);
+  }
+  .fleche { width: 54px; height: 40px; color: var(--craie); flex: none; }
+  .apres { color: var(--vert); text-shadow: 0 0 26px rgba(47, 213, 108, 0.5), 0 0 2px rgba(47, 213, 108, 0.6); }
+  .mots {
+    position: absolute; left: 62px; top: 628px; margin: 0;
+    font: 600 11px/1 'Barlow', sans-serif; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gris);
+  }
+  .filet { position: absolute; left: 62px; right: 62px; bottom: 112px; height: 1px; background: rgba(255, 255, 255, 0.1); }
+  .pied {
+    position: absolute; left: 62px; right: 62px; bottom: 70px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .auteur { font: 600 13px/1 'Barlow', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; }
+  .pages { font: 600 9px/1 'Barlow', sans-serif; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gris); }
+</style>
+</head>
+<body>
+  <p class="etiquette">Livre de pilotage karting</p>
+  <h1><span>Comprendre</span><span>comment rouler</span><span class="rouge">plus vite</span></h1>
+  <p class="phrase"><strong>Même kart, mêmes pneus.</strong> 8 ans de compétition économisés en quelques heures de lecture.</p>
+  <div class="chrono" aria-label="Un tour en 48.2 qui passe en 47.4">
+    <span class="avant">48.2</span>
+    <svg class="fleche" viewBox="0 0 54 40" aria-hidden="true"><path d="M2 20H48M32 4l17 16-17 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="apres">47.4</span>
+  </div>
+  <p class="mots">Freinage · Rotation · Accélération</p>
+  <span class="filet" aria-hidden="true"></span>
+  <div class="pied"><span class="auteur">Clément Daniel</span><span class="pages">Clem Kart Racing · 59 p.</span></div>
+</body>
+</html>

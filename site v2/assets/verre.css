@@ -370,15 +370,15 @@ body:not(#v) .pied-grille ul a:hover::after { translate: 3px 0; color: var(--rou
 }
 @media (min-width: 600px) { .qui-photo.cine { border-radius: 0 24px 24px 0; } }
 
-/* 18.4 La couverture du livre (accueil) : la vitre epouse la couverture. L image porte une marge transparente
-   d environ 5 % de chaque cote : sans la rogner, le cadre flottait autour du livre au lieu de le border. */
+/* 18.4 La couverture du livre (accueil) : la vitre epouse la couverture. L image est pleine (640 x 906, sans
+   marge) : elle remplit le cadre telle quelle, rien n est rogne (le 26/11, un agrandissement de 11 % coupait ses bords). */
 .offre-cadre-objet picture {
   display: block; overflow: hidden; padding: 0; border-radius: 16px;
   border: 1px solid var(--verre-bord); border-top-color: rgba(255, 255, 255, 0.32);
   background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
   box-shadow: var(--verre-ombre), 0 40px 80px -36px rgba(225, 6, 0, 0.6);
 }
-.offre-cadre-objet .objet { display: block; scale: 1.11; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
+.offre-cadre-objet .objet { display: block; width: 100%; height: auto; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
 /* Le reflet de vitre, en biais, par-dessus la couverture */
 .offre-cadre-objet picture::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;

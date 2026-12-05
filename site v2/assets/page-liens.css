@@ -116,6 +116,8 @@
   grid-column: 1; grid-row: 1;
   font-family: var(--police-titre); font-weight: var(--graisse-titre); font-stretch: var(--largeur-titre);
   font-size: 1.1875rem; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase;
+  /* Titres de vente sur deux lignes : des lignes de longueur egale, jamais un mot seul en bas */
+  text-wrap: balance;
 }
 .page-liens .lien-bio-prix {
   grid-column: 2; grid-row: 1;

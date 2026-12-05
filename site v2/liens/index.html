@@ -57,19 +57,19 @@
 
     <nav class="liens-boutons" aria-label="Mes liens">
       <a class="lien-bio lien-bio-principal" href="{{routes.livre}}" data-bio="guide" data-bouton="guide" data-position="1">
-        <span class="lien-bio-titre">Le livre de pilotage karting</span>
-        <span class="lien-bio-sous">{{guide.titre}} · {{guide.format}}, {{guide.pages}} pages</span>
+        <span class="lien-bio-titre">{{accroches.livre}}</span>
+        <span class="lien-bio-sous">Livre digital de pilotage « {{guide.titre}} », {{guide.pages}} pages</span>
         <span class="lien-bio-fleche" aria-hidden="true">&rarr;</span>
       </a>
       <a class="lien-bio lien-bio-nouveau" href="{{routes.diagnostic}}/" data-bio="diagnostic" data-cta="liens-diagnostic-carte" data-bouton="diagnostic" data-position="2">
-        <span class="lien-bio-titre">{{diagnostic.titre}}</span>
+        <span class="lien-bio-titre">{{accroches.diagnostic}}</span>
         <span class="lien-bio-pastille">Nouveau</span>
-        <span class="lien-bio-sous">{{diagnostic.resume_ligne}}</span>
+        <span class="lien-bio-sous">Diagnostic de pilotage gratuit, 4 minutes : tes 3 premiers points à travailler</span>
         <span class="lien-bio-fleche" aria-hidden="true">&rarr;</span>
       </a>
       <a class="lien-bio" href="{{routes.journee}}" data-bio="journee" data-bouton="journee" data-position="3">
-        <span class="lien-bio-titre">{{journee.titre}}</span>
-        <span class="lien-bio-sous">{{journee.sous_ligne}}</span>
+        <span class="lien-bio-titre">{{accroches.journee}}</span>
+        <span class="lien-bio-sous">{{journee.titre}} : une journée avec toi, sur ton circuit</span>
         <span class="lien-bio-fleche" aria-hidden="true">&rarr;</span>
       </a>
       <a class="lien-bio" href="{{routes.marques}}" data-bio="marques" data-bouton="marques" data-position="4">
@@ -89,7 +89,7 @@
     <ul class="liens-confiance" aria-label="Garanties">
       <li>Paiement sécurisé par Stripe</li>
       <li>Garantie <span class="insecable">{{garantie_jours}} jours</span> en plus de tes droits légaux</li>
-      <li>Analyse livrée sous <span class="insecable">{{delais.debrief_h}} h</span></li>
+      <li>{{lecteurs.phrase}}</li>
     </ul>
 
     <ul class="liens-reseaux" aria-label="Réseaux">
@@ -124,7 +124,7 @@
   <span class="annonce-poignee" aria-hidden="true"></span>
   <div class="annonce-tete">
     <svg class="annonce-volant" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M2.8 11.3h6.7M14.5 11.3h6.7M12 14.5v6.9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path class="annonce-repere" d="M10.9 1.4h2.2v3h-2.2z"/></svg>
-    <p class="annonce-titre"><span class="annonce-label">Nouveau · Gratuit · 4 minutes</span>{{diagnostic.titre}}</p>
+    <p class="annonce-titre"><span class="annonce-label">Nouveau · Diagnostic gratuit</span>{{accroches.diagnostic}}</p>
     <button type="button" class="annonce-fermer" aria-label="Fermer l’annonce"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </div>
   <p class="annonce-texte">Je te pose des questions, tu y réponds, et je sais comment t’aider à devenir un meilleur pilote.</p>
