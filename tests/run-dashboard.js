@@ -402,6 +402,7 @@ const ev = (o) => Object.assign({
   check('dont 1 au prix lecteur', data.stripe.guide.ventes_lecteur === 1, data.stripe.guide.ventes_lecteur);
   check('debrief Stripe : 2 ventes, dont 1 au prix lecteur', data.stripe.debrief.ventes === 2 && data.stripe.debrief.ventes_lecteur === 1 && data.debrief.ventes === 2, JSON.stringify(data.stripe.debrief));
   check('ventes du guide = Gumroad + Stripe (1 + 4)', data.totals.ventes === 5 && data.totals.ventes_guide_stripe === 4 && data.totals.ventes_guide_gumroad === 1, JSON.stringify([data.totals.ventes, data.totals.ventes_guide_stripe, data.totals.ventes_guide_gumroad]));
+  check('part Gumroad du CA exposee a part (pour ne pas melanger dollars et euros)', data.totals.revenu_gumroad_cents === 1699 && data.totals.devise_gumroad === 'EUR' && typeof data.previous.revenu_gumroad_cents === 'number', JSON.stringify([data.totals.revenu_gumroad_cents, data.totals.devise_gumroad]));
   check('CA du guide = Gumroad + 3 guides + 1 prix lecteur', data.totals.revenu_cents === 1699 * 4 + 999, data.totals.revenu_cents);
   check('CA debrief = plein tarif + prix lecteur', data.debrief.revenu_cents === 2999 + 2299, data.debrief.revenu_cents);
   check('CA total = guide + debrief', data.totals.revenu_total_cents === 1699 * 4 + 999 + 2999 + 2299, data.totals.revenu_total_cents);

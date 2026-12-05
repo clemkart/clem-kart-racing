@@ -741,6 +741,11 @@ function aggregate(rows, days, salesRows, stripeLu, since, premierTs) {
   prev.ventes_guide_gumroad = salesAgg.prevVentes;
   prev.revenu_cents = salesAgg.prevRevenueCents + st.guide.revenu_prev_cents;
   prev.currency = cur.currency;
+  // Part Gumroad du CA, a part : Gumroad encaisse en dollars, il ne doit pas se melanger aux euros Stripe.
+  // Pit Wall la retire du CA et affiche Gumroad dans sa propre devise.
+  cur.revenu_gumroad_cents = salesAgg.curRevenueCents;
+  cur.devise_gumroad = salesAgg.currency || null;
+  prev.revenu_gumroad_cents = salesAgg.prevRevenueCents;
 
   // ---------- Ventes Stripe du debrief, CA total ----------
   // `ventes` reste « ventes du guide » (entonnoir et taux d'achat de dashboard.html).
