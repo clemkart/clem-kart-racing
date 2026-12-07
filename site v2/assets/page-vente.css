@@ -266,6 +266,9 @@
   font-size: var(--t-micro); letter-spacing: 0.06em; text-transform: uppercase; color: var(--texte-2);
 }
 .page-vente .vente-avis + .vente-action { margin-top: var(--e-4); }
+/* La phrase d argument sous le titre de /livre : on donne une raison avant de montrer le bouton */
+.page-vente .vente-accroche { margin-top: var(--e-4); max-width: 30em; font-size: var(--t-chapo); line-height: 1.45; color: var(--texte); }
+.page-vente .vente-action + .vente-preuve { margin-top: var(--e-3); }
 
 /* Les trois idees recues : la phrase entre guillemets barree d un trait rouge, la realite dessous */
 .page-vente .vente-mythes { display: grid; gap: var(--e-5); margin-top: var(--e-6); counter-reset: mythe; }

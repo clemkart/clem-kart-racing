@@ -142,12 +142,12 @@
     "garantie_affiche": "Garantie 7 jours après réception du plan, en plus de tes droits légaux"
   },
   "lecteurs": {
-    "nombre": 100,
-    "date": "2026-11-25",
-    "source": "plancher donné par Clément le 25/11/2026 : 85 ventes Gumroad et une trentaine sur Stripe",
-    "affiche": "plus de 100",
+    "nombre": 120,
+    "date": "2026-12-07",
+    "source": "compté le 07/12/2026 : 92 ventes Gumroad (fiche française) et 34 achats du livre sur Stripe, soit 126",
+    "affiche": "plus de 120",
     "depuis": "janvier 2026",
-    "phrase": "Plus de 100 lecteurs depuis janvier 2026"
+    "phrase": "Plus de 120 lecteurs depuis janvier 2026"
   },
   "accroches": {
     "note": "Titres de vente (decision de Clement du 05/12/2026) : on vend le trou, pas la perceuse. Le titre dit le benefice pour le pilote, le sous-titre dit ce qu est le produit. Courts, tutoiement, sans promesse de chrono chiffree, doses pour un public francais. Utilises d abord sur /liens, a reprendre partout sur le site.",
