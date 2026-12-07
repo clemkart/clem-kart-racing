@@ -91,7 +91,7 @@ const ACCROCHES = {
   EXTRAIT_ENVOYE: {
     subject: 'Tu as lu l’extrait ? Voilà ce qui vient après',
     apercu: 'Ce qui vient après le freinage dégressif.',
-    intro: `Il y a une semaine, tu as reçu l'extrait de mon guide. Si tu as lu le chapitre sur le freinage dégressif,
+    intro: `Il y a une semaine, tu as reçu l'extrait de mon livre. Si tu as lu le chapitre sur le freinage dégressif,
             tu sais déjà que <strong style="color:${C.text};">la façon dont tu relâches le frein compte plus que la façon dont tu appuies dessus</strong>.`,
     transition: `L'extrait s'arrête exactement là où ça devient intéressant. Le guide complet, c'est ${OFFRES.guide.chapitres} chapitres pour :`
   },
@@ -172,7 +172,7 @@ function relanceHtml(email, attribut) {
             <table role="presentation" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td style="background:${C.red};">
-                  <a href="${GUIDE_URL}" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:${C.text};text-decoration:none;">Découvrir le guide · ${PRIX_GUIDE}</a>
+                  <a href="${GUIDE_URL}" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:${C.text};text-decoration:none;">Découvrir le livre · ${PRIX_GUIDE}</a>
                 </td>
               </tr>
             </table>
@@ -183,7 +183,7 @@ function relanceHtml(email, attribut) {
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
               <tr>
                 <td style="border-top:1px solid ${C.line};padding-top:22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.7;color:${C.muted};">
-                  Déjà pris le guide ? Ignore cet email, et merci pour ta confiance.<br><br>
+                  Déjà pris le livre ? Ignore cet email, et merci pour ta confiance.<br><br>
                   Bonnes sessions,<br>
                   <strong style="color:${C.text};">${OFFRES.marque.signature}</strong><br>
                   <span style="font-size:12px;color:${C.faint};">${SIGNATURE_LIGNE}</span>

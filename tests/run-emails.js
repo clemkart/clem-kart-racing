@@ -74,7 +74,7 @@ const post = (body, ip = '1.2.3.4') => ({
   check('dit explicitement que les fichiers sont joints', /fichiers joints à cet email/i.test(htmlExtrait));
   check('demande de telecharger les pieces jointes', /Pense à les télécharger/i.test(htmlExtrait));
   check('explique ou les trouver sur telephone', /tout en bas du message/i.test(htmlExtrait));
-  check('nomme les deux fichiers dans le corps', /Extrait du guide \(PDF\)/.test(htmlExtrait) && /Tableur de réglages kart \(Excel\)/.test(htmlExtrait));
+  check('nomme les deux fichiers dans le corps', /Extrait du livre \(PDF\)/.test(htmlExtrait) && /Tableur de réglages kart \(Excel\)/.test(htmlExtrait));
   check('jamais Stripe en direct, jamais Gumroad dans le mail de livraison', !VENTE_DIRECTE.test(htmlExtrait), 'lien de vente direct trouve');
   check('mise en page en tableaux (compatible Outlook/Gmail)', htmlExtrait.includes('role="presentation"') && !htmlExtrait.includes('display:flex'));
   check('texte d apercu (preheader) present', htmlExtrait.includes('mso-hide:all'));
@@ -211,14 +211,14 @@ const post = (body, ip = '1.2.3.4') => ({
   const mailDe = (adr) => calls.find((c) => c.url.includes('/smtp/email') && c.body.to[0].email === adr).body;
   const mailExtrait = mailDe('extrait-7j@x.fr');
   const mailTableur = mailDe('tableur-seul@x.fr');
-  check('relance extrait : parle de l extrait', /extrait de mon guide/i.test(mailExtrait.htmlContent));
+  check('relance extrait : parle de l extrait', /extrait de mon livre/i.test(mailExtrait.htmlContent));
   check('relance extrait : ne pretend pas avoir envoye le tableur', !/tu as reçu mon tableur/i.test(mailExtrait.htmlContent));
   check('relance tableur : parle du tableur', /tu as reçu mon tableur/i.test(mailTableur.htmlContent));
-  check('relance tableur : ne pretend PAS qu il a recu l extrait', !/extrait de mon guide/i.test(mailTableur.htmlContent), mailTableur.subject);
+  check('relance tableur : ne pretend PAS qu il a recu l extrait', !/extrait de mon livre/i.test(mailTableur.htmlContent), mailTableur.subject);
   check('objets de relance differents selon le parcours', mailExtrait.subject !== mailTableur.subject, mailTableur.subject);
   check('relance : le bouton mene a la page /guide du site actif', mailExtrait.htmlContent.includes(`href="${PAGE_GUIDE}?utm_source=email`), PAGE_GUIDE);
   check('relance : jamais Stripe en direct, jamais Gumroad', !VENTE_DIRECTE.test(mailExtrait.htmlContent) && !VENTE_DIRECTE.test(mailTableur.htmlContent));
-  check('relance : prix = guide.prix_affiche de la config', mailExtrait.htmlContent.includes(PRIX_GUIDE_HTML) && mailExtrait.htmlContent.includes(`Découvrir le guide · ${PRIX_GUIDE_HTML}`), PRIX_GUIDE_HTML);
+  check('relance : prix = guide.prix_affiche de la config', mailExtrait.htmlContent.includes(PRIX_GUIDE_HTML) && mailExtrait.htmlContent.includes(`Découvrir le livre · ${PRIX_GUIDE_HTML}`), PRIX_GUIDE_HTML);
   check('relance : aucun autre prix que celui de la config', (mailExtrait.htmlContent.match(/\d+,\d\d(&nbsp;|\s)*€/g) || []).every((p) => p === PRIX_GUIDE_HTML), JSON.stringify(mailExtrait.htmlContent.match(/\d+,\d\d(&nbsp;|\s)*€/g)));
   check('relance : garantie = garantie_jours de la config', mailExtrait.htmlContent.includes(`garantie ${OFFRES.garantie_jours}&nbsp;jours`) && /droits légaux/.test(mailExtrait.htmlContent));
   check('relance : nombre de chapitres lu dans la config', mailExtrait.htmlContent.includes(`${OFFRES.guide.chapitres}&nbsp;chapitres`));

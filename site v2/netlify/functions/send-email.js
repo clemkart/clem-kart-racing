@@ -226,7 +226,7 @@ function postScriptumGuide(accroche, campagne) {
             <td style="padding:22px 36px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.7;color:${C.muted};">
               <strong style="color:${C.text};">P.S.</strong> ${accroche}
               ${OFFRES.guide.chapitres} chapitres, ${PRIX_GUIDE}, garantie ${OFFRES.garantie_jours} jours en plus de tes droits légaux.
-              <a href="${guideUrl(campagne)}" style="color:${C.text};text-decoration:underline;">Voir le guide</a>
+              <a href="${guideUrl(campagne)}" style="color:${C.text};text-decoration:underline;">Voir le livre</a>
             </td>
           </tr>`;
 }
@@ -318,7 +318,7 @@ const MAGNETS = {
       ]) +
       ligneContact() +
       signature() +
-      postScriptumGuide('Ce tableur note ce que tu changes. Le guide explique pourquoi ça marche :', 'j0-tableur') +
+      postScriptumGuide('Ce tableur note ce que tu changes. Le livre explique pourquoi ça marche :', 'j0-tableur') +
       pied(email),
       'Le tableur est en pièce jointe de cet email.'
     )
@@ -331,9 +331,9 @@ const MAGNETS = {
     html: (email) => enveloppe(
       header() +
       titre('Ton extrait est arrivé') +
-      paragraphe('Comme promis, voilà l\'extrait de mon guide. Et comme tu as pris le temps de le demander, je t\'ai glissé mon tableur de réglages avec.') +
+      paragraphe('Comme promis, voilà l\'extrait de mon livre. Et comme tu as pris le temps de le demander, je t\'ai glissé mon tableur de réglages avec.') +
       blocPiecesJointes([
-        { format: 'PDF', nom: 'Extrait du guide (PDF)', desc: 'L\'introduction complète et le chapitre sur le freinage dégressif, schémas compris.' },
+        { format: 'PDF', nom: 'Extrait du livre (PDF)', desc: 'L\'introduction complète et le chapitre sur le freinage dégressif, schémas compris.' },
         { format: 'XLSX', nom: 'Tableur de réglages kart (Excel)', desc: 'Le cadeau : celui que je remplis après chaque session pour savoir quoi changer.' }
       ]) +
       paragraphe('Dans l\'extrait, tu vas comprendre :', 0) +
@@ -345,7 +345,7 @@ const MAGNETS = {
       paragraphe('Prends dix minutes au calme pour le lire, ça se lit vite. Et la prochaine fois que tu roules, teste juste ça : rien d\'autre, une seule chose à la fois.', 0) +
       ligneContact() +
       signature() +
-      postScriptumGuide('Si l\'extrait t\'a parlé, la suite est dans le guide :', 'j0-extrait') +
+      postScriptumGuide('Si l\'extrait t\'a parlé, la suite est dans le livre :', 'j0-extrait') +
       pied(email),
       'L\'extrait et le tableur sont en pièce jointe de cet email.'
     )
