@@ -252,6 +252,21 @@
   font-family: var(--police-mono); font-stretch: var(--largeur-mono);
   font-size: var(--t-micro); line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texte-2);
 }
+/* L avis de pilote juste au-dessus du bouton du haut (07/12/2026) : un morceau de verre, un trait rouge a gauche */
+.page-vente .vente-avis {
+  margin: var(--e-5) 0 0; max-width: 34em; padding: 14px 16px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14); border-left: 2px solid var(--rouge); border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+}
+.page-vente .vente-avis blockquote { margin: 0; }
+.page-vente .vente-avis p { margin: 0; max-width: none; font-size: 1rem; line-height: 1.45; color: var(--texte); }
+.page-vente .vente-avis figcaption {
+  margin-top: 6px;
+  font-family: var(--police-mono); font-stretch: var(--largeur-mono);
+  font-size: var(--t-micro); letter-spacing: 0.06em; text-transform: uppercase; color: var(--texte-2);
+}
+.page-vente .vente-avis + .vente-action { margin-top: var(--e-4); }
+
 /* Les trois idees recues : la phrase entre guillemets barree d un trait rouge, la realite dessous */
 .page-vente .vente-mythes { display: grid; gap: var(--e-5); margin-top: var(--e-6); counter-reset: mythe; }
 .page-vente .vente-mythes li {
