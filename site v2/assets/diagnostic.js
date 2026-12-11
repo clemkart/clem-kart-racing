@@ -255,9 +255,23 @@ function lancementEnCours() {
   var fin = Date.parse(O.lancementFin || '');
   return Boolean(O.lancementPrix && O.lancementPhrase) && isFinite(fin) && Date.now() < fin;
 }
+/* Offre reservee a la liste email (config diagnostic.offre_liste) : active seulement si l'adresse contient
+   ?code=<code> (liens des emails Brevo), gardee pour la session, jusqu'a la date de fin. Le bouton de paiement
+   porte alors prefilled_promo_code : Stripe applique le code tout seul. Sans code ou apres la fin : rien ne change. */
+var CLE_CODE = 'ckr-code-liste';
+function offreListe() {
+  var fin = Date.parse(O.listeFin || '');
+  if (!O.listeCode || !O.listePrix || !O.listePromo || !isFinite(fin) || Date.now() >= fin) return false;
+  var code = '';
+  try { code = new URLSearchParams(window.location.search).get('code') || ''; } catch (e) { code = ''; }
+  try { if (code) sessionStorage.setItem(CLE_CODE, code); else code = sessionStorage.getItem(CLE_CODE) || ''; } catch (e) { /* stockage indisponible : seul le parametre compte */ }
+  return code.toUpperCase() === String(O.listeCode).toUpperCase();
+}
+offreListe();
 function vueResultat() {
   var res = D.scorer(etat.r), top = res.priorites.slice(0, 3), reste = res.priorites.slice(3), camera = etat.r.camera === 0 || etat.r.camera === 1, lienPlan = porte(camera);
-  var lancement = lancementEnCours(), prixPlan = lancement ? O.lancementPrix : O.prix;
+  var liste = offreListe(), lancement = !liste && lancementEnCours(), prixPlan = liste ? O.listePrix : (lancement ? O.lancementPrix : O.prix);
+  if (liste && lienPlan) { try { var u = new URL(lienPlan); u.searchParams.set('prefilled_promo_code', O.listePromo); lienPlan = u.toString(); } catch (e) { /* lien laisse tel quel */ } }
   var options = 'Au paiement, tu peux ajouter le livre digital pour ' + esc(O.livre) + ' au lieu de ' + esc(O.livrePlein) + (camera ? ', et l’analyse de ton onboard pour ' + esc(O.onboard) + ' au lieu de ' + esc(O.onboardPlein) : '') + '.';
   return '<section class="ecran resultat"><p class="marque"><a href="' + esc(O.accueil) + '">Clem Kart Racing</a> · Diagnostic de pilotage</p><h1 class="display">' + txt('{prenom}, voici ton diagnostic') + '</h1>' +
     '<p class="notice-envoi" data-notice-envoi' + (contact.envoi === 'echec' ? '' : ' hidden') + '>Ton diagnostic n’a pas pu partir par email. Il reste affiché ici. <button type="button" class="lien" data-renvoyer>Réessayer l’envoi</button></p>' +
@@ -276,7 +290,7 @@ function vueResultat() {
     '<p class="main">Ce n’est pas une IA qui te répond. Je lis tes réponses une par une, y compris ce que tu as écrit avec tes mots, et j’écris ton plan moi-même.</p>' +
     '<ul class="inclus"><li>Tes 9 points passés en revue, pas seulement les 3 premiers</li><li>Un exercice précis pour chaque priorité, à faire dès ta prochaine séance</li><li>Le repère qui te dit si l’exercice est réussi</li><li>Un objectif clair pour ta prochaine sortie</li><li>Envoyé par email sous ' + esc(O.delai) + '</li></ul>' +
     '<div class="prix"><span class="big">' + esc(prixPlan) + '</span></div>' +
-    (lancement ? '<p class="lancement">' + txt(O.lancementPhrase) + '</p>' : '') +
+    (liste ? '<p class="lancement">' + txt(O.listePhrase) + '</p>' : (lancement ? '<p class="lancement">' + txt(O.lancementPhrase) + '</p>' : '')) +
     (lienPlan
       ? '<a class="bouton bouton-principal bouton-large" href="' + esc(lienPlan) + '" data-cta="diagnostic-plan">Recevoir mon plan<span class="chrono">' + esc(prixPlan) + '</span></a><p class="sub">' + options + '</p>' +
         '<p class="mini">' + esc(O.garantie) + '. Paiement sécurisé par Stripe. En commandant, tu acceptes les <a href="' + esc(O.cgv) + '">CGV</a>.</p>'

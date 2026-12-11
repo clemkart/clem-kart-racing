@@ -138,6 +138,15 @@
       },
       "note": "Prix de lancement du plan d action. fin = premier instant APRES le lancement (le 2 decembre 2026 a 23 h 59 heure de Paris est encore au prix de lancement). Avant fin : les portes /aller/plan et /aller/plan-camera (fonctions aller-plan et aller-plan-camera) menent aux liens de lancement et la page du diagnostic affiche la phrase de lancement. Apres : retour tout seul aux liens et au prix de diagnostic.stripe, sans publication. Jamais de prix barre, de « au lieu de » ni de pourcentage : le plan n a jamais ete vendu au prix plein."
     },
+    "offre_liste": {
+      "code": "PILOTE50",
+      "promo_stripe": "PILOTE50",
+      "prix": 12.49,
+      "prix_affiche": "12,49 €",
+      "fin": "2026-12-18T00:00:00+01:00",
+      "phrase": "Prix réservé à ma liste email, code PILOTE50 déjà appliqué au paiement. Jusqu’au jeudi 17 décembre inclus.",
+      "note": "Offre PILOTE50 du 10 au 17/12/2026, reservee aux abonnes Brevo. Active seulement si l adresse de la page contient ?code=PILOTE50 (liens des emails), garde pour la session. Avant fin : la page resultat affiche prix_affiche et la phrase, et le bouton de paiement ajoute prefilled_promo_code=promo_stripe (coupon Stripe -50 % sur le plan, 20 utilisations). Apres fin ou sans code : rien ne change. Pas de prix barre : le plan etait a 11,99 EUR (lancement) jusqu au 02/12, le prix de reference des 30 derniers jours n est donc pas 24,99 EUR."
+    },
     "note": "Diagnostic gratuit (25 questions), puis plan d action ecrit a la main par Clement, sans IA, envoye par email sous 24 a 48 h. Lien A (url) : pilote sans camera. Lien B (url_camera) : pilote avec camera. Options cochees dans Stripe : livre digital a debrief.option_guide.prix_affiche, analyse d onboard a equitable.debrief_lecteur.prix_affiche. Tant que stripe.pret vaut non, la page n affiche pas le bouton de paiement et le build n ecrit pas les portes /aller/plan : passer a oui seulement quand les CGV et le webhook du mode reel sont en ligne.",
     "garantie_affiche": "Garantie 7 jours après réception du plan, en plus de tes droits légaux"
   },
