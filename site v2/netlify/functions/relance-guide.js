@@ -1,7 +1,7 @@
 // =============================================
-// Clem Kart Racing : Relance J+7 vers le guide complet (fonction planifiée)
+// Clem Kart Racing : Relance J+14 vers le guide complet (fonction planifiée)
 // Tourne chaque jour (cron dans netlify.toml). Relance UNE fois, vers le guide complet,
-// les contacts à qui l'extrait a réellement été livré il y a 7 à 9 jours.
+// les contacts à qui l'extrait a réellement été livré il y a 14 à 16 jours (J+7 = relance Instagram via ManyChat, J+14 = ce mail).
 //
 // Garde-fous (dans l'ordre d'importance) :
 // 1. Eligibilité fondée sur un attribut de livraison (EXTRAIT_ENVOYE / TABLEUR_ENVOYE)
@@ -9,7 +9,7 @@
 //    d'après cet attribut. Un contact qui n'a rien reçu (contacts historiques, envoi
 //    échoué) n'a aucun de ces attributs : il n'est jamais relancé, et personne ne reçoit
 //    un email qui parle d'un document qu'il n'a pas eu.
-// 2. Fenêtre 7-9 jours : même si un attribut traînait, le stock historique est hors fenêtre.
+// 2. Fenêtre 14-16 jours : même si un attribut traînait, le stock historique est hors fenêtre.
 // 3. Attribut RELANCE_GUIDE posé AVANT l'envoi (sémantique at-most-once) : en cas de crash
 //    ou de timeout, on rate une relance plutôt que d'en envoyer deux.
 // 4. ensureAttributes vérifie vraiment la réponse Brevo : si le marquage ne peut pas être
@@ -36,7 +36,7 @@ const SITE_PUBLIC_URL = OFFRES.sites[OFFRES.sites.actif];
 // Déploiement courant (Netlify) pour le lien de désinscription, comme send-email.js.
 const SITE_URL = process.env.URL || SITE_PUBLIC_URL;
 // Un UTM par email de la séquence : le dashboard lit « email / j7 » sur les visites de /guide.
-const GUIDE_URL = `${SITE_PUBLIC_URL}${OFFRES.routes.guide}?utm_source=email&utm_medium=relance&utm_campaign=j7`;
+const GUIDE_URL = `${SITE_PUBLIC_URL}${OFFRES.routes.guide}?utm_source=email&utm_medium=relance&utm_campaign=j14`;
 const SENDER = { name: OFFRES.marque.nom, email: OFFRES.contact.email };
 // Les réponses arrivent toujours sur l'email de contact de la config (même règle que send-email.js).
 const REPLY_TO = { name: OFFRES.marque.signature, email: OFFRES.contact.email };
@@ -46,8 +46,8 @@ const SIGNATURE_LIGNE = OFFRES.faits.afficher_titre && OFFRES.faits.titre_court
   : OFFRES.marque.nom;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const WINDOW_MIN_DAYS = 7;   // relance au plus tôt 7 jours après la livraison de l'extrait
-const WINDOW_MAX_DAYS = 9;   // au-delà, trop tard : on ne relance plus
+const WINDOW_MIN_DAYS = 14;  // relance au plus tôt 14 jours après la livraison de l'extrait
+const WINDOW_MAX_DAYS = 16;  // au-delà, trop tard : on ne relance plus
 const MAX_SENDS_PER_RUN = 40;
 const SEND_CONCURRENCY = 5;  // les fonctions planifiées Netlify sont coupées à 30 s
 const PAGE_LIMIT = 500;      // pagination Brevo (max 500)
@@ -86,19 +86,27 @@ const C = {
 // entité HTML pour que la boîte mail ne casse jamais la ligne entre le nombre et l'euro.
 const PRIX_GUIDE = OFFRES.guide.prix_affiche.replace(/[\u00a0\u202f ]/g, '&nbsp;');
 
+// Code promo Stripe du mail J+14 (PILOTE3 = 3 € de remise, 13,99 € au lieu de 16,99 €).
+// Mettre RELANCE_CODE_PROMO à « aucun » sur Netlify retire la ligne du mail (par exemple si
+// le lien de paiement n'accepte plus les codes promo).
+const CODE_PROMO = (process.env.RELANCE_CODE_PROMO || 'PILOTE3').trim();
+const LIGNE_CODE = CODE_PROMO && CODE_PROMO.toLowerCase() !== 'aucun'
+  ? `<br><br>Petit plus pour les lecteurs de l'extrait : avec le code <strong style="color:${C.text};">${CODE_PROMO}</strong> au paiement, tu as 3&nbsp;€ de remise.`
+  : '';
+
 // Accroche propre à chaque parcours : on ne parle que de ce que le contact a vraiment reçu.
 const ACCROCHES = {
   EXTRAIT_ENVOYE: {
     subject: 'Tu as lu l’extrait ? Voilà ce qui vient après',
     apercu: 'Ce qui vient après le freinage dégressif.',
-    intro: `Il y a une semaine, tu as reçu l'extrait de mon livre. Si tu as lu le chapitre sur le freinage dégressif,
+    intro: `Il y a deux semaines, tu as reçu l'extrait de mon livre. Si tu as lu le chapitre sur le freinage dégressif,
             tu sais déjà que <strong style="color:${C.text};">la façon dont tu relâches le frein compte plus que la façon dont tu appuies dessus</strong>.`,
     transition: `L'extrait s'arrête exactement là où ça devient intéressant. Le guide complet, c'est ${OFFRES.guide.chapitres} chapitres pour :`
   },
   TABLEUR_ENVOYE: {
     subject: 'Ton tableur est rempli ? Il manque la grille de lecture',
     apercu: 'Noter tes réglages, c\'est la moitié du travail.',
-    intro: `Il y a une semaine, tu as reçu mon tableur de réglages. Si tu l'as rempli deux ou trois fois,
+    intro: `Il y a deux semaines, tu as reçu mon tableur de réglages. Si tu l'as rempli deux ou trois fois,
             tu commences à voir des schémas revenir. Et très vite arrive la vraie question :
             <strong style="color:${C.text};">pourquoi ce réglage marche ici et pas là-bas ?</strong>`,
     transition: `Noter, c'est la moitié du travail. Comprendre, c'est l'autre moitié. Le guide, c'est ${OFFRES.guide.chapitres} chapitres pour :`
@@ -164,7 +172,7 @@ function relanceHtml(email, attribut) {
           <td style="padding:22px 36px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:${C.muted};">
             ${OFFRES.guide.format}, ${OFFRES.guide.pages} pages, ${OFFRES.lecteurs.phrase.charAt(0).toLowerCase() + OFFRES.lecteurs.phrase.slice(1)}.
             ${PRIX_GUIDE}, accès immédiat, <strong style="color:${C.text};">garantie ${OFFRES.garantie_jours} jours</strong>, en plus de tes droits légaux.
-            Ce que tu lis ce soir, tu l'appliques à ta prochaine session.
+            Ce que tu lis ce soir, tu l'appliques à ta prochaine session.${LIGNE_CODE}
           </td>
         </tr>
         <tr>
