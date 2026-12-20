@@ -86,7 +86,7 @@ const C = {
 // entité HTML pour que la boîte mail ne casse jamais la ligne entre le nombre et l'euro.
 const PRIX_GUIDE = OFFRES.guide.prix_affiche.replace(/[\u00a0\u202f ]/g, '&nbsp;');
 
-// Code promo Stripe du mail J+14 (PILOTE3 = 3 € de remise, 13,99 € au lieu de 16,99 €).
+// Code promo Stripe du mail J+14 (PILOTE3 = 3 € de remise sur le prix du livre).
 // Mettre RELANCE_CODE_PROMO à « aucun » sur Netlify retire la ligne du mail (par exemple si
 // le lien de paiement n'accepte plus les codes promo).
 const CODE_PROMO = (process.env.RELANCE_CODE_PROMO || 'PILOTE3').trim();
