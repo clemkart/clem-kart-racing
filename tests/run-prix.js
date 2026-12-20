@@ -155,8 +155,11 @@ else console.log(`  OK   ${binaires.length} PDF et tableurs parcourus, aucun lie
 const OFFRES = JSON.parse(fs.readFileSync(path.join(RACINE, 'config', 'offres.json'), 'utf8'));
 
 /* ---------- 4. Aucun lien de rattrapage sur une page publique ---------- */
-/* Les prix lecteur (guide et debrief) sont reserves aux acheteurs : seule leur page de
-   confirmation Stripe porte ces portes. Aucune page generee ne doit y renvoyer. */
+/* Les prix lecteur (guide et debrief) sont reserves aux acheteurs. Depuis le 20/12/2026, la porte de
+   l analyse au prix lecteur (equitable.debrief_lecteur.aller) est permise sur deux pages hors index ou
+   arrivent les acheteurs du livre (/merci-guide, /lecteurs) et dans _redirects, qui l ecrit. Partout
+   ailleurs, et pour toutes les autres portes lecteur (guide au prix lecteur, alias), aucune page generee
+   ne doit y renvoyer. Une page permise doit porter noindex. */
 console.log('\n=== test:prix, controle 4 : aucune page publique ne renvoie vers les prix lecteur');
 const eq = OFFRES.equitable || {};
 const PORTES_LECTEUR = [
@@ -167,16 +170,31 @@ const PORTES_LECTEUR = [
 ].filter(Boolean);
 const echapperRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const RE_PORTES = new RegExp('(' + [...new Set(PORTES_LECTEUR)].map(echapperRe).join('|') + ')(?![a-z0-9-])', 'i');
+const PORTE_ANALYSE_LECTEUR = eq.debrief_lecteur && eq.debrief_lecteur.aller;
+const RE_PORTE_PERMISE = PORTE_ANALYSE_LECTEUR ? new RegExp(echapperRe(PORTE_ANALYSE_LECTEUR) + '(?![a-z0-9-])', 'gi') : null;
+const PAGES_ACHETEURS = new Set(['merci-guide/index.html', 'lecteurs/index.html']);
 if (distPresent) {
   /* Les pages, et aussi _redirects et _headers : une porte ecrite la serait tout aussi publique */
   const generes = DIST.flatMap((d) => listerFichiers(path.join(RACINE, d))
-    .concat(['_redirects', '_headers'].map((n) => path.join(RACINE, d, n)).filter((p) => fs.existsSync(p))));
-  const lecteur = generes.filter((f) => RE_PORTES.test(fs.readFileSync(f, 'utf8')));
-  if (lecteur.length) {
-    lecteur.forEach((f) => console.log(`  FAIL ${path.relative(RACINE, f)} : ${fs.readFileSync(f, 'utf8').match(RE_PORTES)[0]}`));
-    echecs += lecteur.length;
+    .concat(['_redirects', '_headers'].map((n) => path.join(RACINE, d, n)).filter((p) => fs.existsSync(p)))
+    .map((f) => ({ f, rel: path.relative(path.join(RACINE, d), f).split(path.sep).join('/') })));
+  const fautes = [];
+  for (const { f, rel } of generes) {
+    const texte = fs.readFileSync(f, 'utf8');
+    const permise = RE_PORTE_PERMISE && (PAGES_ACHETEURS.has(rel) || rel === '_redirects');
+    const reste = permise ? texte.replace(RE_PORTE_PERMISE, '') : texte;
+    const trouve = reste.match(RE_PORTES);
+    if (trouve) fautes.push(`  FAIL ${path.relative(RACINE, f)} : ${trouve[0]}`);
+    if (permise && rel !== '_redirects' && RE_PORTE_PERMISE.test(texte) && !/<meta name="robots" content="noindex/.test(texte)) {
+      fautes.push(`  FAIL ${path.relative(RACINE, f)} : porte du prix lecteur sur une page sans noindex`);
+    }
+    if (RE_PORTE_PERMISE) RE_PORTE_PERMISE.lastIndex = 0;
+  }
+  if (fautes.length) {
+    fautes.forEach((l) => console.log(l));
+    echecs += fautes.length;
   } else {
-    console.log(`  OK   ${generes.length} fichiers generes, aucune porte ${[...new Set(PORTES_LECTEUR)].join(', ')}`);
+    console.log(`  OK   ${generes.length} fichiers generes, aucune porte lecteur hors de /merci-guide et /lecteurs`);
   }
 } else {
   console.log('  FAIL dist/ absent : lance « node scripts/build.js » avant ce test');

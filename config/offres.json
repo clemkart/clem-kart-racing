@@ -156,6 +156,23 @@
     "note": "Diagnostic gratuit (25 questions), puis plan d action ecrit a la main par Clement, sans IA, envoye par email sous 24 a 48 h. Lien A (url) : pilote sans camera. Lien B (url_camera) : pilote avec camera. Options cochees dans Stripe : livre digital a debrief.option_guide.prix_affiche, analyse d onboard a equitable.debrief_lecteur.prix_affiche. Tant que stripe.pret vaut non, la page n affiche pas le bouton de paiement et le build n ecrit pas les portes /aller/plan : passer a oui seulement quand les CGV et le webhook du mode reel sont en ligne.",
     "garantie_affiche": "Garantie 7 jours après réception du plan, en plus de tes droits légaux"
   },
+  "bio": {
+    "cible": "/livre",
+    "note": "Decision de Clement du 20/12/2026 : le lien de la bio mene droit a la page du livre, plus de page de liens au milieu (le chemin le plus court vers la page de vente). scripts/build.js ecrit /liens et /liens/ en 302 force vers cible : les liens deja donnes en bio, en story ou dans ManyChat arrivent sur le livre, la chaine de requete (utm_source, utm_content) suit. La page /liens reste dans les sources : mettre cible a vide la remet en ligne sans rien coder."
+  },
+  "apres_achat": {
+    "note": "Parcours apres l achat du livre (decision de Clement du 20/12/2026) : livrer d abord, proposer ensuite, sans pression. Stripe renvoie le lecteur sur /merci-guide?session_id=... ; la page demande les liens du livre a la fonction livre-acces (session payee du lien du livre, de moins de acces_jours jours), puis montre la suite : le diagnostic gratuit d abord (rien a payer juste apres un paiement), l analyse d onboard au prix lecteur quand il aura roule, la journee sur circuit. Le webhook envoie aussi le livre par email et inscrit l acheteur sur la liste Brevo des lecteurs (variable BREVO_LECTEURS_LIST_ID) : la fonction planifiee suite-lecteurs lui envoie ensuite 3 emails, un par etape, dans la fenetre de fenetre_jours jours. Prospection de clients pour des services proches (article L34-5 du CPCE) : information au paiement, lien de desinscription dans chaque email.",
+    "acces_jours": 30,
+    "fenetre_jours": 3,
+    "attribut_achat": "LIVRE_ACHETE",
+    "etapes": [
+      { "attribut": "SUITE_J3", "jour": 3, "sujet": "diagnostic" },
+      { "attribut": "SUITE_J12", "jour": 12, "sujet": "analyse" },
+      { "attribut": "SUITE_J25", "jour": 25, "sujet": "bilan" }
+    ],
+    "rappel_garantie": true,
+    "rappel_garantie_note": "Le dernier email (J+25, avant la fin des 30 jours) demande au lecteur ce que le livre lui a apporte, et lui rappelle qu il peut demander le remboursement s il ne lui a rien apporte. Mettre false pour retirer seulement cette phrase."
+  },
   "lecteurs": {
     "nombre": 120,
     "date": "2026-12-07",
@@ -241,6 +258,7 @@
     "extrait": "/extrait",
     "extrait_page": "/extrait-guide.html",
     "merci_guide": "/merci-guide",
+    "lecteurs": "/lecteurs",
     "merci_guide_lecteur": "/merci-guide-lecteur",
     "merci_onboard": "/merci-onboard",
     "clement": "/clement",

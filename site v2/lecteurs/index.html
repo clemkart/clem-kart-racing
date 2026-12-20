@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+{{partial:head}}
+<title>Pour les lecteurs du livre · {{marque.nom}}</title>
+<meta name="description" content="Tu as le livre. Voici la suite, quand tu seras prêt : le diagnostic gratuit, l’analyse de ton onboard au prix lecteur, une journée sur ton circuit.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="{{sites.url}}{{routes.lecteurs}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pour les lecteurs du livre · {{marque.nom}}">
+<meta property="og:description" content="Tu as le livre. Voici la suite, quand tu seras prêt.">
+<meta property="og:url" content="{{sites.url}}{{routes.lecteurs}}">
+<meta property="og:image" content="{{sites.url}}/photos/og-image.jpg">
+<link rel="stylesheet" href="/assets/page-merci.css">
+{{partial:verre}}
+</head>
+<body class="page-merci" data-page="lecteurs">
+{{partial:nav-merci}}
+
+<main id="contenu">
+
+  <!-- Page des lecteurs (20/12/2026) : le lien des emails de suite (J+3, J+12, J+25), jamais un lien Stripe
+       dans un email. Hors index, hors menu : elle ne s adresse qu a ceux qui ont le livre.
+       Trois facons de continuer, de la plus simple a la plus complete, la gratuite d abord. -->
+  <section class="merci" data-hero>
+    <div class="merci-arrivee" aria-hidden="true"><span class="damier damier-marches"></span></div>
+    <div class="conteneur">
+      <div class="grille">
+        <div class="col-8">
+          <div class="merci-en-tete entree">
+            <p class="mono">Pour les lecteurs du livre</p>
+            <h1>Tu as le livre. Voici la suite.</h1>
+            <p class="chapo">Une fois que tu as lu et mis en place ce que j’explique, tu peux continuer à travailler avec moi. Trois façons, de la plus simple à la plus complète. Rien ne presse.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-merci" aria-label="Trois façons de continuer">
+    <div class="conteneur">
+      <div class="grille">
+        <div class="col-8">
+          <ul class="offres-lecteur">
+            <li class="offre-lecteur" id="diagnostic">
+              <p class="offre-lecteur-sur">Pour commencer · <strong>gratuit</strong></p>
+              <h3>{{accroches.diagnostic}}</h3>
+              <p>Tu réponds à 25 questions sur ta façon de piloter, ton kart et tes objectifs. Tu reçois tes 3 premiers points à travailler, avec les chapitres du livre qui vont avec.</p>
+              <div class="offre-lecteur-action">
+                <a class="bouton bouton-principal" href="{{routes.diagnostic}}/" data-cta="lecteurs-diagnostic">Faire mon diagnostic gratuit</a>
+                <span class="bouton-sous">Tu reçois ton résultat par email.</span>
+              </div>
+            </li>
+{{partial:offres-lecteur}}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-merci">
+    <div class="conteneur">
+      <div class="grille">
+        <div class="col-7 merci-lecture reveal">
+          <h2>Une question</h2>
+          <p>Tu ne sais pas par quoi commencer, ou tu veux me dire ce que le livre t’a apporté : <a href="mailto:{{contact.email}}">{{contact.email}}</a>. Je lis tout moi-même et je réponds sous <span class="chrono">{{delais.reponse_email_h}} h</span> les jours ouvrés.</p>
+          <div class="filet-apex" aria-hidden="true"></div>
+          <p class="merci-ligne merci-reseaux">Les prochaines vidéos sortent ici : <a href="{{reseaux.instagram}}" target="_blank" rel="noopener">Instagram</a> et <a href="{{reseaux.youtube}}" target="_blank" rel="noopener">YouTube</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+{{partial:footer-merci}}
+</body>
+</html>

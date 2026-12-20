@@ -111,6 +111,18 @@ const CTA_LABELS = {
   // Noms data-cta des pages V4 (site v2/*/index.html) : un nom brut serait illisible.
   feuilleter: 'Bouton sous les pages feuilletées',
   'merci-guide-suite': 'Merci guide, débrief au prix lecteur',
+  // Page de vente du livre (/livre) : les boutons d achat, du haut vers le bas
+  'vente-haut': 'Livre, bouton du haut',
+  'video-fin': 'Livre, bouton sous la vidéo',
+  'vente-offre': "Livre, bouton de l'offre",
+  'vente-bas': 'Livre, bouton du bas',
+  'vente-extrait': "Livre, lien de l'extrait",
+  // Apres l achat (20/12/2026) : /merci-guide et /lecteurs (liens des emails de suite)
+  'merci-diagnostic': 'Merci livre, lien du diagnostic',
+  'merci-diagnostic-bouton': 'Merci livre, bouton du diagnostic',
+  'lecteurs-diagnostic': 'Lecteurs, bouton du diagnostic',
+  'lecteurs-analyse': 'Lecteurs, analyse au prix lecteur',
+  'lecteurs-journee': 'Lecteurs, demande de journée',
   'offre-guide': 'Accueil, bloc du guide',
   'offre-debrief': 'Accueil, bloc du débrief',
   'hero-diagnostic': 'Accueil, lien du diagnostic',
@@ -146,7 +158,8 @@ const BIO_LABELS = {
   site: 'Le site',
   extrait: 'Extrait gratuit',
 };
-function bioLabel(raw) { return BIO_LABELS[raw] || raw || '(sans nom)'; }
+// Depuis le 20/12/2026, un clic de bio est un bouton d achat de la page de vente : son libelle CTA.
+function bioLabel(raw) { return BIO_LABELS[raw] || CTA_LABELS[raw] || raw || '(sans nom)'; }
 
 // Chemins -> noms lisibles. Sans ça la liste des pages est une suite de fichiers .html.
 // Les adresses viennent de config/offres.json (routes). Les pages du site 2 sont
@@ -200,6 +213,10 @@ function pageLabel(path) {
 const PAGE_EXTRAIT = new Set(['/extrait-guide.html', cheminNormalise(ROUTES.extrait || '/extrait')]);
 const PAGE_TABLEUR = new Set(['/tableur-reglages.html']);
 const PAGE_LIENS = cheminNormalise(ROUTES.liens || '/liens');
+// Lien de la bio (20/12/2026) : il mene droit a la page de vente (bio.cible), plus de page de liens.
+// Une vue de bio = une arrivee sur cette page avec utm_medium=bio ; un clic = un clic d achat de cette
+// meme visite sur cette page. Les vues de l ancienne page de liens restent comptees (historique).
+const PAGE_BIO_CIBLE = OFFRES.bio && OFFRES.bio.cible ? cheminNormalise(OFFRES.bio.cible) : '';
 
 // Les visites du dashboard, ce sont les miennes : elles fausseraient visiteurs et pages vues.
 const PATHS_EXCLUS = new Set(['/dashboard.html', '/dashboard']);
@@ -615,6 +632,7 @@ function aggregate(rows, days, salesRows, stripeLu, since, premierTs) {
   // Page de liens (bio) : vues, clics par bouton et par plateforme, en visiteurs uniques
   const liens = {
     vues: new Set(), clics: 0, cliqueurs: new Set(),
+    plateformeDe: new Map(), // visite arrivee par la bio sur la page de vente -> plateforme
     boutons: new Map(),      // bouton -> { position, clics, sessions:Set }
     plateformes: new Map(),  // plateforme -> { vues:Set, clics, sessions:Set }
   };
@@ -965,20 +983,32 @@ function compterBouton(ctaMap, r, type, site) {
   else c.extract++;
 }
 
-// Page de liens (bio) : qui la voit, depuis quelle plateforme, quel bouton il clique.
+// Bio : qui arrive par le lien de bio, depuis quelle plateforme, quel bouton il clique.
+// Avant le 20/12/2026 : la page de liens et ses bio_click. Depuis : la page de vente (bio.cible) et ses
+// clics d achat (stripe_click, bouton = data-cta), pour les seules visites arrivees par la bio.
 function compterLiens(liens, r, type, sid, pk) {
   if (type === 'pageview') {
-    if (pk !== PAGE_LIENS || !sid) return;
+    const arriveeBio = PAGE_BIO_CIBLE !== '' && pk === PAGE_BIO_CIBLE && r.utm_medium === 'bio';
+    if ((pk !== PAGE_LIENS && !arriveeBio) || !sid) return;
     liens.vues.add(sid);
     const plateforme = r.utm_source || 'direct';
+    if (arriveeBio && !liens.plateformeDe.has(sid)) liens.plateformeDe.set(sid, plateforme);
     if (!liens.plateformes.has(plateforme)) liens.plateformes.set(plateforme, { vues: new Set(), clics: 0, sessions: new Set() });
     liens.plateformes.get(plateforme).vues.add(sid);
     return;
   }
-  if (type !== 'bio_click') return;
   const meta = r.meta || {};
-  const bouton = String(meta.bouton || '(sans nom)').slice(0, 40);
-  const plateforme = String(meta.plateforme || r.utm_source || 'direct').slice(0, 40);
+  let bouton;
+  let plateforme;
+  if (type === 'bio_click') {
+    bouton = String(meta.bouton || '(sans nom)').slice(0, 40);
+    plateforme = String(meta.plateforme || r.utm_source || 'direct').slice(0, 40);
+  } else if (type === 'stripe_click' && PAGE_BIO_CIBLE !== '' && pk === PAGE_BIO_CIBLE && sid && liens.plateformeDe.has(sid)) {
+    bouton = String(meta.cta || '(sans nom)').slice(0, 40);
+    plateforme = liens.plateformeDe.get(sid);
+  } else {
+    return;
+  }
   liens.clics++;
   if (sid) liens.cliqueurs.add(sid);
   if (!liens.boutons.has(bouton)) liens.boutons.set(bouton, { position: Number(meta.position) || 0, clics: 0, sessions: new Set() });

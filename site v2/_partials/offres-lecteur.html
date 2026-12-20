@@ -1,0 +1,28 @@
+<!-- Partial offres-lecteur : ce que Clement propose aux lecteurs du livre, une fois qu ils ont lu et roule
+     (decision du 20/12/2026). Sur /merci-guide (apres le paiement) et /lecteurs (lien des emails de suite).
+     Le diagnostic gratuit vient avant, dans chaque page : rien a payer juste apres un paiement.
+     Aucune fausse urgence : le prix lecteur n a pas de date limite. Le bouton de l analyse passe par la porte
+     /aller/onboard-lecteur (scripts/build.js), jamais par un lien Stripe ecrit dans la page. -->
+<li class="offre-lecteur" id="analyse">
+  <p class="offre-lecteur-sur">Quand tu auras roulé · <strong>prix lecteur</strong></p>
+  <h3>{{accroches.analyse}}</h3>
+  <p>Filme une session, caméra sur le radiateur ou sur le casque, et envoie-moi la vidéo. Je la regarde tour par tour et je te réponds en vidéo, avec trois choses à travailler, dans l’ordre.</p>
+  <ul class="offre-lecteur-faits" aria-label="Ce que tu reçois">
+    <li>Ta vidéo commentée, sous <span class="chrono">{{delais.debrief_h}} h</span></li>
+    <li><span class="chrono">{{equitable.debrief_lecteur.prix_affiche}}</span> au lieu de <span class="chrono">{{debrief.prix_affiche}}</span>, parce que tu as le livre</li>
+    <li>Sans date limite : envoie ta vidéo quand tu en as une</li>
+  </ul>
+  <div class="offre-lecteur-action">
+    <a class="bouton bouton-principal" href="{{equitable.debrief_lecteur.aller}}" data-cta="lecteurs-analyse" data-zone="suite">Envoyer ma vidéo <span class="chrono">{{equitable.debrief_lecteur.prix_affiche}}</span></a>
+    <span class="bouton-sous"><a href="{{routes.analyse}}">Comment ça se passe</a> · Garantie <span class="chrono">{{garantie_jours}} jours</span> après réception</span>
+  </div>
+</li>
+<li class="offre-lecteur" id="journee">
+  <p class="offre-lecteur-sur">Pour aller plus loin · <strong>sur ton circuit</strong></p>
+  <h3>{{accroches.journee}}</h3>
+  <p>Une journée à côté de toi, sur ton circuit. Je te regarde rouler, je lis tes chronos et ton onboard. Entre chaque session, on corrige une chose à la fois.</p>
+  <div class="offre-lecteur-action">
+    <a class="bouton bouton-fantome" href="{{routes.journee}}" data-cta="lecteurs-journee">Demander une date</a>
+    <span class="bouton-sous">Je confirme et je t’envoie une estimation par email.</span>
+  </div>
+</li>

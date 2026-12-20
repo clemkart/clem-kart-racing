@@ -60,10 +60,19 @@ async function lireLignesSession(sessionId) {
   return Array.isArray(reponse && reponse.data) ? reponse.data : [];
 }
 
+// Une session de paiement (GET /v1/checkout/sessions/{id}), lue avec la clé restreinte en lecture.
+// Renvoie null sans clé de lecture. Une session inconnue lève une erreur de statut 404.
+async function lireSession(sessionId) {
+  const cle = lire('STRIPE_READ_KEY');
+  if (!cle) return null;
+  const url = `${API_STRIPE}/checkout/sessions/${encodeURIComponent(sessionId)}`;
+  return requete('Stripe', url, { headers: { Authorization: `Bearer ${cle}` } });
+}
+
 // Lien vers le paiement dans le Dashboard Stripe (/test/ pour un paiement du mode test).
 function lienDashboardPaiement(paymentIntent, livemode) {
   if (typeof paymentIntent !== 'string' || !/^pi_[A-Za-z0-9]+$/.test(paymentIntent)) return '';
   return `https://dashboard.stripe.com/${livemode === false ? 'test/' : ''}payments/${paymentIntent}`;
 }
 
-module.exports = { API_STRIPE, lireEnteteSignature, verifierSignature, lireLignesSession, lienDashboardPaiement };
+module.exports = { API_STRIPE, lireEnteteSignature, verifierSignature, lireLignesSession, lireSession, lienDashboardPaiement };

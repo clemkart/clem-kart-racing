@@ -182,3 +182,51 @@ body.page-merci .merci-scinde h2 { margin-bottom: 0; }
 
 /* ---------- 7. Pied reduit : les liens legaux sur une ligne ---------- */
 body.page-merci .pied-bas .pied-legal { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-4); }
+
+/* ---------- 8. La livraison sur la page (/merci-guide, 20/12/2026) ----------
+   Les boutons de telechargement sous le chapo, remplis par merci-guide.js. Un element [hidden] reste
+   cache meme quand sa classe l affiche (un .bouton est en inline-flex). */
+body.page-merci .merci-livraison { display: grid; gap: var(--e-4); justify-items: start; margin-top: var(--e-7); max-width: 62ch; }
+body.page-merci .merci-livraison [hidden] { display: none !important; }
+body.page-merci .merci-livraison-boutons { display: flex; flex-wrap: wrap; gap: var(--e-4); }
+body.page-merci .merci-livraison-boutons .bouton { white-space: normal; text-align: left; }
+body.page-merci .merci-livraison p { margin: 0; color: var(--texte-2); }
+body.page-merci .merci-livraison a:not(.bouton) { color: var(--texte); text-decoration-color: var(--filet-champ); }
+body.page-merci .merci-livraison a:not(.bouton):hover { text-decoration-color: var(--texte); }
+@media (prefers-reduced-motion: no-preference) {
+  body.page-merci .merci-livraison[data-etat="pret"] .merci-livraison-boutons { animation: entree 600ms var(--ease-expo) both; }
+}
+
+/* ---------- 9. La suite pour les lecteurs (/merci-guide, /lecteurs) ----------
+   Une offre par ligne, separee par un filet, comme les releves de la page : le libelle en mono
+   (ce que c est, quand), le titre dit le benefice, une phrase, les faits, un seul bouton.
+   A partir de 900 px, le libelle passe dans une colonne a gauche. */
+body.page-merci .offres-lecteur { display: grid; margin-top: var(--e-6); border-bottom: var(--bordure); }
+body.page-merci .offre-lecteur {
+  display: grid; gap: var(--e-4); align-content: start;
+  padding-block: var(--e-7); border-top: var(--bordure);
+  scroll-margin-top: calc(var(--nav-h) + var(--e-5));
+}
+body.page-merci .offre-lecteur-sur {
+  margin: 0; font-family: var(--police-mono); font-stretch: var(--largeur-mono); font-size: var(--t-micro);
+  letter-spacing: 0.04em; color: var(--texte-2);
+}
+body.page-merci .offre-lecteur-sur strong { color: var(--texte); font-weight: var(--graisse-forte); }
+body.page-merci .offre-lecteur h3 { margin: 0; font-size: var(--t-titre-3); line-height: var(--interligne-titre); max-width: 18ch; }
+body.page-merci .offre-lecteur > p:not(.offre-lecteur-sur) { margin: 0; max-width: 58ch; color: var(--texte-2); }
+body.page-merci .offre-lecteur-faits { display: grid; gap: var(--e-2); max-width: 52ch; }
+body.page-merci .offre-lecteur-faits li { position: relative; padding-left: var(--e-5); color: var(--texte); }
+body.page-merci .offre-lecteur-faits li::before {
+  content: ''; position: absolute; left: 0; top: 0.72em; width: 12px; height: 2px; background: var(--rouge);
+}
+body.page-merci .offre-lecteur-action { display: grid; justify-items: start; margin-top: var(--e-4); }
+body.page-merci .offre-lecteur-action .bouton { white-space: normal; text-align: left; }
+body.page-merci .offre-lecteur-action .bouton-sous a { color: var(--texte); text-decoration-color: var(--filet-champ); }
+body.page-merci .offre-lecteur-action .bouton-sous a:hover { text-decoration-color: var(--texte); }
+/* La cible d une ancre (/lecteurs#analyse, depuis l email J+12) : un trait rouge sur son filet */
+body.page-merci .offre-lecteur:target { border-top-color: var(--rouge); }
+@media (min-width: 900px) {
+  body.page-merci .offre-lecteur { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--grille-ecart); }
+  body.page-merci .offre-lecteur > * { grid-column: 2; }
+  body.page-merci .offre-lecteur > .offre-lecteur-sur { grid-column: 1; grid-row: 1 / span 5; padding-top: 0.9em; }
+}

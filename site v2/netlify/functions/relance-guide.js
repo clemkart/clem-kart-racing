@@ -271,6 +271,8 @@ function isEligible(contact, now) {
   if (!contact || !contact.email) return false;
   if (contact.emailBlacklisted) return false;
   if ((contact.attributes || {})[RELANCE_ATTRIBUTE]) return false; // déjà relancé
+  // A déjà acheté le livre sur le site (attributs posés par le webhook Stripe) : on ne lui revend pas.
+  if ((contact.attributes || {}).LIVRE_SESSION || (contact.attributes || {}).LIVRE_ACHETE) return false;
   const recu = livraison(contact);
   if (!recu) return false; // n'a jamais reçu de lead magnet
   const ageDays = (now - recu.date) / DAY_MS;

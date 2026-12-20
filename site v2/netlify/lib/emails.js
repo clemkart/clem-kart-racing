@@ -25,6 +25,7 @@ const POLICE = 'Arial, Helvetica, sans-serif';
 const MENTION_LEGALE = 'Clem Kart Racing, EI Clément Daniel';
 // Libellé réglementaire de la fonction de rétractation (article D221-5 du Code de la consommation).
 const LIBELLE_RETRACTATION = 'Renoncer au contrat ici';
+const LIBELLE_DESINSCRIPTION = 'Ne plus recevoir ces emails';
 const PIED_INTERNE = 'Email interne envoyé par la fonction de rétractation.';
 
 // ---------- Briques de contenu ----------
@@ -191,13 +192,20 @@ function blocTexte(bloc) {
 
 // client = true : pied légal avec le lien de rétractation (obligatoire sur chaque email client).
 // piedInterne : pied d'un email interne (par défaut celui de la fonction de rétractation).
-function composer({ sujet, preheader, blocs, client = true, tags = [], piedInterne = PIED_INTERNE }) {
+// desinscription : URL du lien de désinscription en un clic, ajouté au pied d'un email client (emails de suite).
+function composer({ sujet, preheader, blocs, client = true, tags = [], piedInterne = PIED_INTERNE, desinscription = '' }) {
   const liste = blocs.filter(Boolean);
   const urlRetractation = client ? `${urlSite()}/retractation/` : '';
+  const lienStyle = `color:${C.discret};text-decoration:underline;`;
+  const desinscriptionHtml = client && desinscription
+    ? `<br><a href="${echapperHtml(desinscription)}" style="${lienStyle}">${echapperHtml(LIBELLE_DESINSCRIPTION)}</a>`
+    : '';
   const piedHtml = client
-    ? `${echapperHtml(MENTION_LEGALE)}<br><a href="${echapperHtml(urlRetractation)}" style="color:${C.discret};text-decoration:underline;">${echapperHtml(LIBELLE_RETRACTATION)}</a>`
+    ? `${echapperHtml(MENTION_LEGALE)}<br><a href="${echapperHtml(urlRetractation)}" style="${lienStyle}">${echapperHtml(LIBELLE_RETRACTATION)}</a>${desinscriptionHtml}`
     : echapperHtml(piedInterne);
-  const piedTexte = client ? `${MENTION_LEGALE}\n${LIBELLE_RETRACTATION} : ${urlRetractation}` : piedInterne;
+  const piedTexte = client
+    ? `${MENTION_LEGALE}\n${LIBELLE_RETRACTATION} : ${urlRetractation}${desinscription ? `\n${LIBELLE_DESINSCRIPTION} : ${desinscription}` : ''}`
+    : piedInterne;
   return {
     sujet,
     html: gabarit({ sujet, preheader, corpsHtml: liste.map(blocHtml).join('\n'), piedHtml }),
@@ -481,6 +489,10 @@ function emailAlertePlan({ nom, email, raison }) {
 module.exports = {
   MENTION_LEGALE,
   LIBELLE_RETRACTATION,
+  LIBELLE_DESINSCRIPTION,
+  // Briques et assemblage, pour les modèles rangés dans d'autres fichiers (emails-lecteurs.js).
+  composer,
+  briques: Object.freeze({ gras, p, titre, tableau, lien, bouton, salutation }),
   emailAccuseRetractation,
   emailCopieRetractation,
   emailDebriefInterne,

@@ -129,10 +129,14 @@ describe('fonction stripe-webhook', () => {
   });
 
   it('ignore les autres événements, les sessions non payées et les autres produits', async () => {
+    // Le livre au prix normal a sa propre livraison (tests/livraison/livre.test.js). Le livre au
+    // prix lecteur (equitable.guide_lecteur) reste livré par la page de confirmation Stripe : ignoré ici.
     const cas = [
       evenement(session(), { type: 'charge.refunded' }),
       evenement(session({ payment_status: 'unpaid' })),
-      evenement(session({ payment_link: OFFRES.guide.stripe.plink })),
+      evenement(session({ payment_status: 'unpaid', payment_link: OFFRES.guide.stripe.plink })),
+      evenement(session({ payment_link: OFFRES.equitable.guide_lecteur.stripe.plink })),
+      evenement(session({ payment_link: 'plink_autre_produit' })),
       evenement(session({ payment_link: null })),
     ];
     for (const evt of cas) {

@@ -36,6 +36,11 @@
 [functions."relance-guide"]
   schedule = "0 9 * * *"
 
+# Emails de suite des lecteurs du livre (J+3, J+12, J+25) : tous les jours a 9h15 UTC.
+# La fonction ne sert que la liste BREVO_LECTEURS_LIST_ID, un email par etape et par lecteur.
+[functions."suite-lecteurs"]
+  schedule = "15 9 * * *"
+
 # Les portes /aller/* vers Stripe, /onboard/ (site 2), /clement et les anciennes adresses
 # (/merci.html, /guide.html, pages Race Engineer AI) sont ecrites par scripts/build.js dans
 # dist/_redirects, lu par Netlify avant ce fichier. /cgv et /confidentialite sont de vraies
@@ -66,6 +71,12 @@
 
 [[headers]]
   for = "/merci-guide/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/lecteurs*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "no-referrer"

@@ -236,10 +236,34 @@ function ecrireRedirects(cfg, dist) {
     '# Genere par scripts/build.js : ne pas modifier a la main, changer config/offres.json.',
     '# Portes vers Stripe : seuls les boutons du site les appellent, jamais une bio, un DM, un email ou un PDF.',
     '# Netlify transmet la chaine de requete (?locale=fr, client_reference_id) au 302.',
-    '# Aucune porte vers un prix lecteur : il n est visible que sur la page de confirmation Stripe.',
     `${cfg.guide.aller}  ${cfg.guide.stripe.url}  302`,
     `${cfg.debrief.aller}  ${cfg.debrief.stripe.url}  302`,
   ];
+
+  /* Porte du prix lecteur de l analyse (decision du 20/12/2026) : seuls les boutons de /merci-guide et
+     /lecteurs l appellent, deux pages hors index ou arrivent les acheteurs du livre. Le prix du guide pour
+     les lecteurs (guide_lecteur) n a toujours aucune porte. tests/run-prix.js (controle 4) verifie
+     qu aucune autre page n y renvoie. */
+  const lecteur = (cfg.equitable || {}).debrief_lecteur;
+  if (lecteur && lecteur.aller) {
+    if (!/^\/aller\/[a-z0-9-]+$/.test(lecteur.aller) || !/^https:\/\/buy\.stripe\.com\//.test((lecteur.stripe || {}).url || '')) {
+      echec('equitable.debrief_lecteur : aller (/aller/...) et stripe.url (lien buy.stripe.com) sont obligatoires');
+    }
+    lignes.push('# Prix lecteur de l analyse : boutons de /merci-guide et /lecteurs seulement', `${lecteur.aller}  ${lecteur.stripe.url}  302`);
+  }
+
+  /* Lien de la bio (decision du 20/12/2026) : plus de page de liens, la bio mene droit a bio.cible (/livre).
+     302 force (!) : la page /liens existe encore dans les sources, Netlify la servirait sans le « ! ».
+     La chaine de requete (utm_source=instagram&utm_medium=bio) suit jusqu a la page de vente.
+     Vider bio.cible remet la page /liens en ligne au prochain build, sans rien coder. */
+  const bio = cfg.bio || {};
+  if (bio.cible) {
+    if (typeof bio.cible !== 'string' || !/^\/[a-z0-9-]+$/.test(bio.cible)) echec('bio.cible : adresse simple attendue (/livre), recu « ' + bio.cible + ' »');
+    if (bio.cible === r.liens) echec('bio.cible est la page de liens elle-meme : la redirection tournerait en boucle');
+    if (!pageExiste(bio.cible)) echec('bio.cible : « ' + bio.cible + ' » n a pas de page dans « site v2/ »');
+    lignes.push('', '# Lien de la bio : droit a la page de vente, la chaine de requete suit (bio.cible)');
+    lignes.push(`${r.liens}  ${bio.cible}  302!`, `${r.liens}/  ${bio.cible}  302!`);
+  }
 
   /* Plan d action du diagnostic : deux portes (sans camera, avec camera). Elles ne sont ecrites que lorsque
      Stripe est pret (diagnostic.stripe.pret = oui et les deux adresses renseignees) : avant, la page n affiche

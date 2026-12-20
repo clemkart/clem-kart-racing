@@ -107,13 +107,13 @@ const journeeOuverte = O.journee.statut === 'ouverte';
 const promesseExtrait = Number(O.extrait.version) >= 3 ? O.extrait.promesse_v3 : O.extrait.promesse;
 const CONTEXTE = `CONTEXTE DU BUSINESS
 ${O.marque.nom}, solopreneur français, statut : ${O.legal.statut}. Crée du contenu karting sur Instagram,
-TikTok, Facebook et YouTube. Une page de liens maison (${O.routes.liens}) sert de bio sur Instagram,
-TikTok et Facebook (un utm_source par plateforme). 5 boutons, dans cet ordre : le guide (seul bouton
-plein), l'analyse d'onboard, la journée sur piste, marques et partenaires (${O.routes.marques}), le site
-(${O.routes.accueil}). Sous les boutons, un lien texte vers l'extrait gratuit (${O.routes.extrait}).
-Chaque clic sur un bouton envoie l'événement bio_click (meta.bouton, meta.position, meta.plateforme,
-meta.cible). Tout ce qui sort (bios, DM, emails, PDF, tableur) pointe vers le site. Seul le site
-pointe vers Stripe.
+TikTok, Facebook et YouTube. Depuis le 20/12/2026, plus de page de liens : le lien de bio (Instagram,
+TikTok, Facebook) mène droit à la page de vente du livre (${(O.bio && O.bio.cible) || O.routes.guide}),
+avec utm_source = la plateforme et utm_medium=bio ; l'ancienne adresse ${O.routes.liens} y redirige.
+Après l'achat, la page ${O.routes.merci_guide} livre le livre, propose le diagnostic gratuit puis, sans
+date limite, l'analyse d'onboard au prix lecteur et la journée sur circuit. Trois emails de suite
+(J+3, J+12, J+25) mènent à la page ${O.routes.lecteurs}. Tout ce qui sort (bios, DM, emails, PDF,
+tableur) pointe vers le site. Seul le site pointe vers Stripe.
 
 PRODUITS (tout se paie sur Stripe, plus rien ne se vend sur Gumroad)
 1. Le guide « ${O.guide.titre} » : ${O.guide.format}, ${O.guide.pages} pages, ${O.guide.chapitres} chapitres,

@@ -1,6 +1,7 @@
 'use strict';
-// Webhook Stripe : POST /.netlify/functions/stripe-webhook (même endpoint, plus tard, pour la livraison du guide).
-// Aujourd'hui : les commandes de débrief onboard, et celles du plan d'action du diagnostic (plus bas : « Plan d'action »).
+// Webhook Stripe : POST /.netlify/functions/stripe-webhook.
+// Les commandes de débrief onboard, celles du plan d'action du diagnostic (plus bas : « Plan d'action »)
+// et, depuis le 20/12/2026, le livre : email de livraison et liste des lecteurs (lib/livre-livraison.js).
 // Débrief : Pour chaque session payée d'un des deux liens du débrief
 // (config/offres.json : debrief.stripe.plink et equitable.debrief_lecteur.stripe.plink) :
 //   1. email « Nouveau débrief : <nom> » à EMAIL_INTERNE (défaut contact.email) : lien vidéo, circuit et kart,
@@ -22,6 +23,7 @@ const { echeanceDebrief, formaterDateHeure } = require('../lib/dates');
 const { formaterMontant, prenomDepuisNom, estEmailValide, estUrlHttps } = require('../lib/format');
 const { reponseJson, corpsBrut, corpsTexte, entete } = require('../lib/http');
 const { lire, avecDefaut } = require('../lib/config');
+const { traiterLivre, estSessionLivre } = require('../lib/livre-livraison');
 const OFFRES = require('../../../config/offres.json');
 
 const JOURNAL = '[stripe-webhook]';
@@ -62,10 +64,16 @@ async function handler(event) {
   if (session.payment_status !== 'paid') return reponseJson(200, { ok: true, ignore: 'non_paye' });
   // Le plan d'action d'abord : en mode test, son champ lienonboard le ferait passer pour un débrief.
   const plan = estSessionPlan(session);
-  if (!plan && !estSessionDebrief(session)) return reponseJson(200, { ok: true, ignore: 'autre_produit' });
+  const debrief = !plan && estSessionDebrief(session);
+  // Le livre (lib/livre-livraison.js) : email de livraison et liste des lecteurs.
+  const livre = !plan && !debrief && estSessionLivre(session);
+  if (!plan && !debrief && !livre) return reponseJson(200, { ok: true, ignore: 'autre_produit' });
 
   try {
-    const resultat = plan ? await traiterPlan(session, evenement) : await traiterDebrief(session, evenement);
+    let resultat;
+    if (plan) resultat = await traiterPlan(session, evenement);
+    else if (debrief) resultat = await traiterDebrief(session, evenement);
+    else resultat = await traiterLivre(session, lireClient(session));
     return reponseJson(200, { ok: true, ...resultat });
   } catch (err) {
     console.error(`${JOURNAL} ${session.id} : ${err.message}`);
