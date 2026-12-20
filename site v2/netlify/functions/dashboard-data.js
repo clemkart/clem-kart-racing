@@ -120,6 +120,9 @@ const CTA_LABELS = {
   // Apres l achat (20/12/2026) : /merci-guide et /lecteurs (liens des emails de suite)
   'merci-diagnostic': 'Merci livre, lien du diagnostic',
   'merci-diagnostic-bouton': 'Merci livre, bouton du diagnostic',
+  'merci-fenetre-analyse': 'Merci livre, fenêtre de l’analyse au prix lecteur',
+  'merci-fenetre-journee': 'Merci livre, fenêtre de la journée',
+  'merci-fenetre-diagnostic': 'Merci livre, fenêtre du diagnostic',
   'lecteurs-diagnostic': 'Lecteurs, bouton du diagnostic',
   'lecteurs-analyse': 'Lecteurs, analyse au prix lecteur',
   'lecteurs-journee': 'Lecteurs, demande de journée',

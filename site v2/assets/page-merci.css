@@ -9,6 +9,7 @@
      4. Les etapes : pastilles numerotees reliees par un trace.
      5. Plaque, lecture, titres de section.
      6. /merci-onboard : le 72 h geant.
+     8 a 10. /merci-guide : la livraison sur la page, les offres aux lecteurs, les fenetres apres l achat.
    Entrees : animations CSS seules, sous prefers-reduced-motion: no-preference.
    Un etat cache n existe que pendant l animation, ou sous html.a-ui / html.a-js
    (classes posees par interface.js et site.js) : sans script, tout est visible.
@@ -229,4 +230,89 @@ body.page-merci .offre-lecteur:target { border-top-color: var(--rouge); }
   body.page-merci .offre-lecteur { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--grille-ecart); }
   body.page-merci .offre-lecteur > * { grid-column: 2; }
   body.page-merci .offre-lecteur > .offre-lecteur-sur { grid-column: 1; grid-row: 1 / span 5; padding-top: 0.9em; }
+}
+
+/* ---------- 10. Les fenetres apres l achat (/merci-guide, 21/12/2026) ----------
+   Decision de Clement : pas une page a faire defiler, des fenetres qui arrivent l une apres l autre.
+   Sans script : les quatre blocs s affichent l un sous l autre, separes par un filet.
+   Avec merci-guide.js (html.en-fenetres) : un seul bloc a la fois, haut comme l ecran sous la
+   navigation, le contenu centre ; on avance par un bouton. Quatre traits sous la navigation disent
+   ou on en est. Le pied (liens legaux) n apparait qu a la derniere fenetre. */
+body.page-merci .fenetre { padding-block: calc(var(--nav-h) + var(--e-6)) var(--e-8); }
+body.page-merci .fenetre + .fenetre { padding-top: var(--e-8); border-top: var(--bordure); }
+body.page-merci .fenetre[hidden],
+body.page-merci .fenetre [hidden],
+body.page-merci .fenetres-progression[hidden] { display: none !important; }
+body.page-merci .fenetre-corps {
+  display: grid; gap: var(--e-3); justify-items: start; align-content: center;
+  max-width: calc(46rem + 2 * var(--gouttiere-large));
+}
+body.page-merci .fenetre-sur { margin: 0; color: var(--texte-2); }
+body.page-merci .fenetre-sur strong { color: var(--texte); font-weight: var(--graisse-forte); }
+body.page-merci .fenetre h1,
+body.page-merci .fenetre h2 { margin: 0; line-height: var(--interligne-titre); max-width: 16ch; outline: none; }
+body.page-merci .fenetre h1 { font-size: var(--t-titre-1); }
+body.page-merci .fenetre h2 { font-size: clamp(1.875rem, 1.35rem + 2.6vw, 3.75rem); }
+body.page-merci .fenetre-texte { margin: 0; max-width: 46ch; color: var(--texte-2); }
+body.page-merci .fenetre .offre-lecteur-faits { margin: 0; padding: 0; gap: var(--e-1); }
+body.page-merci .fenetre .merci-livraison { margin-top: var(--e-2); gap: var(--e-3); }
+body.page-merci .fenetre-actions { display: grid; justify-items: start; gap: var(--e-1); margin-top: var(--e-3); }
+body.page-merci .fenetre-actions .bouton { white-space: normal; text-align: left; }
+body.page-merci .fenetre-actions .bouton-sous { margin-top: 0; }
+
+/* « Continuer », « Plus tard » : la sortie se voit, mais ne concurrence jamais le bouton de l offre */
+body.page-merci .fenetre-suite {
+  appearance: none; background: none; border: 0; margin: 0; padding: var(--e-3) 0; min-height: 44px;
+  font: inherit; font-size: var(--t-petit); color: var(--texte-2); cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--filet-champ); text-underline-offset: 0.25em;
+}
+body.page-merci .fenetre-suite:hover { color: var(--texte); text-decoration-color: var(--texte); }
+body.page-merci .fenetre-suite:focus-visible { outline: 2px solid var(--texte); outline-offset: 4px; border-radius: 2px; }
+
+/* Fin du parcours : garantie, contact, et les liens du livre une derniere fois */
+body.page-merci .fenetre-fin {
+  display: grid; gap: var(--e-2); max-width: 52ch;
+  margin-top: var(--e-5); padding-top: var(--e-4); border-top: var(--bordure);
+}
+body.page-merci .fenetre-fin p { margin: 0; font-size: var(--t-petit); line-height: 1.5; color: var(--texte-2); }
+body.page-merci .fenetre-fin a { color: var(--texte); text-decoration-color: var(--filet-champ); }
+body.page-merci .fenetre-fin a:hover { text-decoration-color: var(--texte); }
+body.page-merci .fenetre-liens { display: flex; flex-wrap: wrap; column-gap: var(--e-5); }
+
+/* Mode fenetres : une fenetre = un ecran */
+html.en-fenetres body.page-merci .fenetre {
+  display: flex; align-items: center;
+  min-height: 100vh; min-height: 100svh;
+  padding-block: calc(var(--nav-h) + var(--e-5)) var(--e-5);
+  border-top: 0;
+}
+html.en-fenetres body.page-merci .fenetre-corps { width: 100%; }
+html.en-fenetres:not([data-fenetre-active="diagnostic"]) body.page-merci .pied-reduit { display: none; }
+
+/* La progression : quatre traits sous la navigation, rouges jusqu a la fenetre affichee */
+html.en-fenetres body.page-merci .fenetres-progression {
+  position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: var(--z-nav);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+  margin: 0; padding: var(--e-2) var(--gouttiere-large); pointer-events: none;
+}
+html.en-fenetres body.page-merci .fenetres-progression li { height: 3px; border-radius: 2px; background: var(--filet-champ); }
+html.en-fenetres body.page-merci .fenetres-progression li.est-faite { background: var(--rouge); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.en-fenetres body.page-merci .fenetres-progression li { transition: background-color 320ms var(--ease-expo); }
+  html.en-fenetres body.page-merci .fenetre.est-active .fenetre-corps > * { animation: entree 560ms var(--ease-expo) both; }
+  html.en-fenetres body.page-merci .fenetre.est-active .fenetre-corps > :nth-child(2) { animation-delay: 60ms; }
+  html.en-fenetres body.page-merci .fenetre.est-active .fenetre-corps > :nth-child(3) { animation-delay: 120ms; }
+  html.en-fenetres body.page-merci .fenetre.est-active .fenetre-corps > :nth-child(4) { animation-delay: 180ms; }
+  html.en-fenetres body.page-merci .fenetre.est-active .fenetre-corps > :nth-child(n+5) { animation-delay: 240ms; }
+}
+
+/* Ecran court (navigateur integre d Instagram sur un petit telephone) : la fenetre tient sans defiler */
+@media (max-height: 700px) {
+  html.en-fenetres body.page-merci .fenetre { padding-block: calc(var(--nav-h) + var(--e-4)) var(--e-3); }
+  html.en-fenetres body.page-merci .fenetre-corps { gap: var(--e-2); }
+  html.en-fenetres body.page-merci .fenetre-actions { margin-top: var(--e-2); }
+  html.en-fenetres body.page-merci .fenetre h1 { font-size: var(--t-titre-2); }
+  html.en-fenetres body.page-merci .fenetre h2 { font-size: clamp(1.625rem, 1.2rem + 2.2vw, 3.25rem); }
+  html.en-fenetres body.page-merci .fenetre-fin { margin-top: var(--e-3); padding-top: var(--e-3); }
 }

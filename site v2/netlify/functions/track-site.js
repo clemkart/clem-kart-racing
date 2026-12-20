@@ -43,10 +43,12 @@ const ALLOWED_TYPES = new Set([
   'cta_vu',          // bouton d'achat apparu a l'ecran (meta.cta, meta.zone)
   'video_play',      // video de vente lancee (meta.video). Envoyes depuis la V8 mais jetes jusqu'ici.
   'video_fin',       // video de vente vue jusqu'au bout (meta.video)
+  // Page /merci-guide (assets/merci-guide.js) : les fenetres apres l'achat du livre
+  'merci_fenetre',   // fenetre affichee (meta.fenetre = livre|analyse|journee|diagnostic, meta.ordre) ou passee (meta.action = plus_tard)
 ]);
 
 // Evenements dont les meta sont bornees une a une (valeurs courtes, nombres entiers).
-const META_BORNEES = new Set(['bio_click', 'stripe_click', 'lecture', 'prix_vu', 'cta_vu', 'video_play', 'video_fin']);
+const META_BORNEES = new Set(['bio_click', 'stripe_click', 'lecture', 'prix_vu', 'cta_vu', 'video_play', 'video_fin', 'merci_fenetre']);
 
 // Code de la video (utm_content, pose dans les liens ManyChat) : lettres, chiffres, - _ . seulement.
 function codeVideo(v) {

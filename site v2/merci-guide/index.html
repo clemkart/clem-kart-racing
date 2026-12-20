@@ -19,114 +19,87 @@
 <body class="page-merci" data-page="merci-guide">
 {{partial:nav-merci}}
 
-<main id="contenu">
+<!-- Parcours apres l achat du livre (decision de Clement du 21/12/2026) : Stripe renvoie ici (?session_id=...).
+     Pas une page a faire defiler : quatre fenetres plein ecran qui arrivent l une apres l autre
+     (assets/merci-guide.js), un seul message par fenetre, on avance par un bouton.
+       1. livre      : merci, le livre est aussi parti par email, et il se telecharge ici (fonction livre-acces) ;
+       2. analyse    : l analyse d onboard au prix lecteur, quand il aura roule, sans date limite ;
+       3. journee    : la journee sur circuit, une estimation par email ;
+       4. diagnostic : pour commencer ce soir, le diagnostic gratuit, puis la garantie et le contact.
+     Chaque fenetre d offre a sa sortie (« Plus tard ») : on montre, on ne force pas. Le telechargement
+     n est jamais cache derriere une offre. Sans script, les quatre blocs s affichent l un sous l autre. -->
+<main id="contenu" class="fenetres" data-fenetres>
 
-  <!-- Parcours du 20/12/2026 : Stripe renvoie ici apres le paiement du livre (?session_id=...).
-       1. livrer : assets/merci-guide.js demande les liens a la fonction livre-acces et remplit les boutons ;
-          sans session (ancienne adresse /merci.html, script bloque, lien de plus de 30 jours), le texte de
-          repli renvoie vers l email « Ton livre est la » envoye par le webhook ;
-       2. par ou commencer : le diagnostic gratuit d abord, rien a payer juste apres un paiement ;
-       3. la suite, quand il aura roule (partial offres-lecteur), sans pression et sans date limite ;
-       4. la garantie et le contact. -->
-  <section class="merci" data-hero>
-    <div class="merci-arrivee" aria-hidden="true"><span class="damier damier-marches"></span></div>
-    <div class="conteneur">
-      <div class="grille">
-        <div class="col-8">
-          <div class="merci-en-tete entree">
-            <p class="mono">Paiement reçu</p>
-            <h1 data-merci-titre>Merci. Ton livre est à toi.</h1>
-            <p class="chapo">Merci pour ta confiance. Télécharge ton livre et enregistre-le sur ton téléphone ou ton ordinateur : c’est ton exemplaire.</p>
-          </div>
+  <ol class="fenetres-progression" data-progression aria-hidden="true" hidden>
+    <li></li><li></li><li></li><li></li>
+  </ol>
 
-          <div class="merci-livraison" data-livraison data-etat="repli" aria-live="polite">
-            <div class="merci-livraison-boutons" data-si="pret" hidden>
-              <a class="bouton bouton-principal bouton-large" data-lien="guide" href="#" target="_blank" rel="noopener">Télécharger mon livre</a>
-              <a class="bouton bouton-fantome" data-lien="tableur" href="#" target="_blank" rel="noopener" hidden>Télécharger le tableur de réglages</a>
-            </div>
-            <p class="mention" data-si="pret" hidden>Une copie de ces liens part aussi par email, à l’adresse de ton paiement : l’email « Ton livre est là ».</p>
-            <p class="mention" data-si="attente" hidden>Ton livre arrive…</p>
-            <p class="mention" data-si="test" hidden>Paiement de test : les vrais liens ne s’affichent qu’après un vrai paiement.</p>
-            <p data-si="expire" hidden>Cette page de téléchargement a plus de <span class="chrono">{{apres_achat.acces_jours}} jours</span>. Tes liens sont dans l’email « Ton livre est là », envoyé à l’adresse de ton paiement. Introuvable ? Écris-moi à <a href="mailto:{{contact.email}}">{{contact.email}}</a> : je te les renvoie sous <span class="chrono">{{delais.renvoi_lien_h}} h</span>.</p>
-            <p data-si="repli">Tes liens de téléchargement sont dans l’email « Ton livre est là », envoyé à l’adresse de ton paiement. Rien reçu ? Regarde dans les courriers indésirables, puis écris-moi à <a href="mailto:{{contact.email}}">{{contact.email}}</a> : je te les renvoie sous <span class="chrono">{{delais.renvoi_lien_h}} h</span>.</p>
-          </div>
+  <section class="fenetre" id="livre" data-fenetre="livre" aria-labelledby="fenetre-livre-titre">
+    <div class="conteneur fenetre-corps">
+      <p class="mono fenetre-sur">Paiement reçu</p>
+      <h1 id="fenetre-livre-titre" data-merci-titre tabindex="-1">Merci. Ton livre est à toi.</h1>
+
+      <div class="merci-livraison" data-livraison data-etat="repli" aria-live="polite">
+        <p class="chapo" data-si="pret" hidden>Il part aussi par email (« Ton livre est là »), mais tu peux le télécharger tout de suite ici.</p>
+        <div class="merci-livraison-boutons" data-si="pret" hidden>
+          <a class="bouton bouton-principal bouton-large" data-lien="guide" href="#" target="_blank" rel="noopener">Télécharger mon livre</a>
+          <a class="bouton bouton-fantome" data-lien="tableur" href="#" target="_blank" rel="noopener" hidden>Télécharger le tableur de réglages</a>
         </div>
+        <p class="chapo" data-si="attente" hidden>Ton livre arrive…</p>
+        <p class="chapo" data-si="test" hidden>Paiement de test : les vrais liens ne s’affichent qu’après un vrai paiement.</p>
+        <p class="chapo" data-si="expire" hidden>Cette page de téléchargement a plus de {{apres_achat.acces_jours}} jours. Tes liens sont dans l’email « Ton livre est là ». Introuvable ? Écris-moi à <a href="mailto:{{contact.email}}">{{contact.email}}</a> : je te les renvoie sous {{delais.renvoi_lien_h}} h.</p>
+        <p class="chapo" data-si="repli">Tes liens de téléchargement sont dans l’email reçu après ton paiement. Rien reçu ? Regarde dans les courriers indésirables, puis écris-moi à <a href="mailto:{{contact.email}}">{{contact.email}}</a> : je te les renvoie sous {{delais.renvoi_lien_h}} h.</p>
+      </div>
+
+      <div class="fenetre-actions">
+        <button type="button" class="fenetre-suite" data-suivant hidden>Continuer</button>
       </div>
     </div>
   </section>
 
-  <!-- Filet de depart, puis le bon de livraison : trois cellules, jamais plus -->
-  <section class="filet-depart section-merci">
-    <div class="conteneur grille-telemetrie">
-      <div class="filet-ligne" aria-hidden="true"><span class="filet-trait"></span><span class="damier damier-marches"></span></div>
-      <div class="bon-livraison reveal">
-        <div>
-          <p class="mention">Ton livre</p>
-          <p class="chrono">{{guide.format}}, {{guide.pages}} pages</p>
-        </div>
-        <div>
-          <p class="mention">Reçu et facture</p>
-          <p class="mono">Par email, envoyés par Stripe</p>
-        </div>
-        <div>
-          <p class="mention">Garantie</p>
-          <p class="chrono">{{guide.garantie_jours}} jours</p>
-          <p class="mention">En plus de tes droits légaux</p>
-        </div>
+  <section class="fenetre" id="analyse" data-fenetre="analyse" aria-labelledby="fenetre-analyse-titre">
+    <div class="conteneur fenetre-corps">
+      <p class="mono fenetre-sur">Quand tu auras roulé · <strong>prix lecteur</strong></p>
+      <h2 id="fenetre-analyse-titre" tabindex="-1">{{accroches.analyse}}</h2>
+      <p class="fenetre-texte">Filme une session et envoie-moi la vidéo. Je la regarde tour par tour et je te réponds en vidéo, avec trois choses à travailler, dans l’ordre.</p>
+      <ul class="offre-lecteur-faits" aria-label="Ce que tu reçois">
+        <li><span class="chrono">{{equitable.debrief_lecteur.prix_affiche}}</span> au lieu de <span class="chrono">{{debrief.prix_affiche}}</span>, parce que tu as le livre</li>
+        <li>Ta vidéo commentée, sous <span class="chrono">{{delais.debrief_h}} h</span></li>
+        <li>Sans date limite : envoie-la quand tu en as une</li>
+      </ul>
+      <div class="fenetre-actions">
+        <a class="bouton bouton-principal" href="{{equitable.debrief_lecteur.aller}}" data-cta="merci-fenetre-analyse" data-zone="fenetre">Envoyer ma vidéo <span class="chrono">{{equitable.debrief_lecteur.prix_affiche}}</span></a>
+        <button type="button" class="fenetre-suite" data-suivant hidden>Plus tard, quand j’aurai roulé</button>
       </div>
     </div>
   </section>
 
-  <!-- Par ou commencer : trois lignes indexees comme des tours. Le diagnostic gratuit en premier. -->
-  <section class="section-merci">
-    <div class="conteneur">
-      <div class="grille">
-        <div class="col-8 reveal">
-          <h2>Par où commencer</h2>
-          <ol class="merci-etapes">
-            <li><div class="etape"><span class="etape-titre">Ce soir, fais le <a href="{{routes.diagnostic}}/" data-cta="merci-diagnostic">diagnostic gratuit</a>.</span><span class="etape-detail">25 questions sur ta façon de piloter : il te donne tes 3 premiers points à travailler, avec les chapitres du livre qui vont avec. Pas le temps ? Commence par le chapitre <span class="chrono">04</span>, le freinage dégressif.</span></div></li>
-            <li><div class="etape"><span class="etape-titre">À ta prochaine session, une seule chose.</span><span class="etape-detail">Choisis-la avant de partir, et ne travaille qu’elle.</span></div></li>
-            <li><div class="etape"><span class="etape-titre">Avant chaque roulage, relis le chapitre <span class="chrono">13</span>.</span><span class="etape-detail">Les <span class="chrono">10</span> fondements du pilotage, sur une page.</span></div></li>
-          </ol>
-          <div class="offre-lecteur-action">
-            <a class="bouton bouton-principal" href="{{routes.diagnostic}}/" data-cta="merci-diagnostic-bouton">Faire mon diagnostic gratuit</a>
-            <span class="bouton-sous">Gratuit, tu reçois ton résultat par email.</span>
-          </div>
-        </div>
+  <section class="fenetre" id="journee" data-fenetre="journee" aria-labelledby="fenetre-journee-titre">
+    <div class="conteneur fenetre-corps">
+      <p class="mono fenetre-sur">Pour aller plus loin · <strong>sur ton circuit</strong></p>
+      <h2 id="fenetre-journee-titre" tabindex="-1">{{accroches.journee}}</h2>
+      <p class="fenetre-texte">Une journée à côté de toi, sur ton circuit. Je te regarde rouler, je lis tes chronos et ton onboard. Entre chaque session, on corrige une chose à la fois.</p>
+      <div class="fenetre-actions">
+        <a class="bouton bouton-principal" href="{{routes.journee}}" data-cta="merci-fenetre-journee">Demander une date</a>
+        <span class="bouton-sous">Je confirme et je t’envoie une estimation par email.</span>
+        <button type="button" class="fenetre-suite" data-suivant hidden>Pas pour l’instant</button>
       </div>
     </div>
   </section>
 
-  <!-- La suite, quand il aura roule : les mots de Clement (« une fois que tu auras lu et mis en place ce que
-       j y explique, tu peux revenir me voir »), puis l analyse au prix lecteur et la journee sur circuit. -->
-  <section class="section-merci" aria-labelledby="suite-titre">
-    <div class="conteneur">
-      <div class="grille">
-        <div class="col-8">
-          <div class="merci-lecture reveal">
-            <h2 id="suite-titre">Et quand tu auras roulé</h2>
-            <p>Une fois que tu auras lu et mis en place ce que j’explique, tu peux revenir me voir pour continuer à travailler ensemble. Rien ne presse : ces deux propositions n’ont pas de date limite.</p>
-          </div>
-          <ul class="offres-lecteur">
-{{partial:offres-lecteur}}
-          </ul>
-        </div>
+  <section class="fenetre" id="diagnostic" data-fenetre="diagnostic" aria-labelledby="fenetre-diagnostic-titre">
+    <div class="conteneur fenetre-corps">
+      <p class="mono fenetre-sur">Pour commencer ce soir · <strong>gratuit</strong></p>
+      <h2 id="fenetre-diagnostic-titre" tabindex="-1">{{accroches.diagnostic}}</h2>
+      <p class="fenetre-texte">25 questions sur ta façon de piloter. Tu reçois tes 3 premiers points à travailler, avec les chapitres du livre qui vont avec.</p>
+      <div class="fenetre-actions">
+        <a class="bouton bouton-principal" href="{{routes.diagnostic}}/" data-cta="merci-fenetre-diagnostic">Faire mon diagnostic gratuit</a>
+        <span class="bouton-sous">Pas le temps ce soir ? Ouvre le livre au chapitre 04, le freinage dégressif.</span>
       </div>
-    </div>
-  </section>
-
-  <!-- La garantie et le contact : une seule section de lecture, un filet d apex entre les deux -->
-  <section class="section-merci">
-    <div class="conteneur">
-      <div class="grille">
-        <div class="col-7 merci-lecture reveal">
-          <h2>Si quelque chose cloche</h2>
-          <p>Garantie <span class="chrono">{{guide.garantie_jours}} jours</span>, en plus de tes droits légaux : si le livre ne t’apporte rien, un email et je te rembourse.</p>
-          <p><strong>Tu as acheté ailleurs qu’ici :</strong> ton lien est dans l’email reçu au moment de ton achat.</p>
-          <p>Une question, un fichier qui ne s’ouvre pas : <a href="mailto:{{contact.email}}">{{contact.email}}</a>. Je réponds sous <span class="chrono">{{delais.reponse_email_h}} h</span> les jours ouvrés.</p>
-          <div class="filet-apex" aria-hidden="true"></div>
-          <p class="merci-ligne merci-reseaux">Les prochaines vidéos sortent ici : <a href="{{reseaux.instagram}}" target="_blank" rel="noopener">Instagram</a> et <a href="{{reseaux.youtube}}" target="_blank" rel="noopener">YouTube</a>.</p>
-        </div>
+      <div class="fenetre-fin">
+        <p>Garantie {{guide.garantie_jours}} jours, en plus de tes droits légaux : si le livre ne t’apporte rien, un email et je te rembourse.</p>
+        <p>Une question, un fichier qui ne s’ouvre pas : <a href="mailto:{{contact.email}}">{{contact.email}}</a>.</p>
+        <p class="fenetre-liens"><a data-lien="guide" href="#" target="_blank" rel="noopener" hidden>Retélécharger mon livre</a> <a data-lien="tableur" href="#" target="_blank" rel="noopener" hidden>Le tableur de réglages</a></p>
       </div>
     </div>
   </section>

@@ -515,14 +515,38 @@ describe('pages et redirections du parcours', () => {
     for (const page of ['merci-guide', 'lecteurs']) {
       const html = lire(SITE, page, 'index.html');
       assert.match(html, /<meta name="robots" content="noindex, nofollow">/, page);
-      assert.ok(html.includes('{{partial:offres-lecteur}}'), page);
       assert.ok(!/buy\.stripe\.com/.test(html), page);
     }
+    assert.ok(lire(SITE, 'lecteurs', 'index.html').includes('{{partial:offres-lecteur}}'));
+    assert.ok(lire(SITE, 'merci-guide', 'index.html').includes('href="{{equitable.debrief_lecteur.aller}}"'));
     const partiel = lire(SITE, '_partials', 'offres-lecteur.html');
     assert.ok(partiel.includes('href="{{equitable.debrief_lecteur.aller}}"'));
     const toml = lire(RACINE, 'netlify.toml');
     assert.match(toml, /for = "\/lecteurs\*"\s+\[headers\.values\]\s+X-Robots-Tag = "noindex, nofollow"/);
     assert.match(toml, /\[functions\."suite-lecteurs"\]\s+schedule = "[^"]+"/);
+  });
+
+  it('merci-guide : quatre fenêtres dans l’ordre, le livre d’abord, une sortie sur chaque offre', () => {
+    const html = lire(SITE, 'merci-guide', 'index.html');
+    const fenetres = [...html.matchAll(/<section class="fenetre"[^>]*data-fenetre="([a-z]+)"[\s\S]*?<\/section>/g)];
+    assert.deepEqual(fenetres.map((m) => m[1]), ['livre', 'analyse', 'journee', 'diagnostic']);
+    const [livre, analyse, journee, diagnostic] = fenetres.map((m) => m[0]);
+    assert.ok(livre.includes('data-lien="guide"') && livre.includes('data-livraison'), 'le téléchargement est dans la première fenêtre');
+    for (const [nom, bloc] of [['livre', livre], ['analyse', analyse], ['journee', journee]]) {
+      assert.match(bloc, /<button type="button" class="fenetre-suite" data-suivant hidden>[^<]+<\/button>/, nom + ' : une sortie, cachée sans script');
+    }
+    assert.ok(!diagnostic.includes('data-suivant'), 'la dernière fenêtre ne mène nulle part');
+    assert.ok(diagnostic.includes('data-lien="guide"'), 'le livre se retrouve à la fin');
+    assert.ok(analyse.includes('{{equitable.debrief_lecteur.aller}}') && journee.includes('{{routes.journee}}') && diagnostic.includes('{{routes.diagnostic}}/'));
+    assert.ok(!/date limite[^<]*(?:aujourd|ce soir|minuit)|expire|plus que \d/i.test(analyse), 'aucune fausse urgence sur le prix lecteur');
+    assert.ok(/Sans date limite/.test(analyse));
+  });
+
+  it('merci-guide.js : un seul événement de suivi, accepté par track-site', () => {
+    const js = lire(SITE, 'assets', 'merci-guide.js');
+    const types = [...js.matchAll(/ckrTrack\('([a-z_]+)'/g)].map((m) => m[1]);
+    assert.deepEqual([...new Set(types)], ['merci_fenetre']);
+    assert.match(lire(SITE, 'netlify', 'functions', 'track-site.js'), /'merci_fenetre',/);
   });
 
   it('merci-guide.js : appelle livre-acces avec la session de l’adresse, rien d’autre', () => {
