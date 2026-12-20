@@ -3,7 +3,7 @@
 <head>
 {{partial:head}}
 <title>Le livre de pilotage karting · {{guide.titre}}</title>
-<meta name="description" content="Un livre digital de pilotage karting, {{guide.pages}} pages, pour comprendre pourquoi tes bons tours sont bons, et les refaire. Par {{marque.auteur}}. {{textes.garantie_courte}}.">
+<meta name="description" content="Un livre digital de pilotage karting, {{guide.pages}} pages, pour comprendre pourquoi tes bons tours sont bons, et les refaire. Par {{marque.auteur}}. {{guide.garantie_courte}}.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="{{sites.url}}{{routes.guide}}">
 <meta property="og:type" content="product">
@@ -18,12 +18,14 @@
 </head>
 <body class="page-vente page-vente-livre vente-avec-video">
 <!-- Page de vente du livre, atteinte depuis la case P1 de /liens. Visiteur chaud, venu d une bio, sur telephone.
-     Video de vente en haut, puis l argumentaire dans l ordre (16/11/2026) :
-     1. le probleme (« tu fais tout ce qu on t a dit, le chrono ne bouge pas »),
-     2. les trois idees recues qui ralentissent (tirees de la page /guide et du livre),
-     3. le declic (la maitrise, dans l ordre du virage), 4. ce que le livre fait comprendre, chapitre par chapitre,
-     5. les preuves, 6. l offre et son prix ramene a un pneu, 7. ce qui rassure avant de payer en ligne,
-     8. l auteur, 9. trois questions, 10. le dernier bouton.
+     Video de vente en haut, puis l argumentaire dans l ordre (16/11/2026, revu le 08/12/2026 apres l audit
+     offre, message et conversion) :
+     1. le probleme et ce qu il fait ressentir, avec les trois idees recues qui ralentissent,
+     2. le declic (la maitrise, dans l ordre du virage), 3. ce que le livre fait comprendre, avec la couverture
+     et deux vraies pages, 4. le plan en trois etapes, 5. les preuves, 6. l offre en paquet (chaque element
+     porte un nom, seulement des prix qui existent vraiment, jamais de « valeur » inventee), 7. ce qui rassure
+     avant de payer en ligne, avec la garantie prochaine session, 8. l auteur, 9. trois questions,
+     10. le dernier bouton, avec l image de reussite, le cout de ne rien faire et la phrase de saison.
      Aucun fait, chiffre ou message invente. « Livre digital », jamais « PDF ». « Freinage degressif »,
      jamais « relache » tout seul. Un seul bouton rouge par ecran (haut, offre, bas, barre fixe sur telephone). -->
 <main id="contenu" class="vente-page">
@@ -58,7 +60,7 @@
       </div>
       <!-- Une seule ligne de confiance sous le bouton du haut (07/12/2026) : « paiement unique, acces immediat » restent
            dans le bloc de l offre plus bas, au moment ou la question se pose. -->
-      <p class="vente-preuve" style="--i: 4">{{lecteurs.phrase}} · Garantie <span class="insecable">{{garantie_jours}} jours</span></p>
+      <p class="vente-preuve" style="--i: 4">{{lecteurs.phrase}} · Garantie <span class="insecable">{{guide.garantie_jours}} jours</span></p>
       <!-- Video de vente (Short YouTube vertical). Rien de YouTube ne se charge avant le clic : on montre la
            miniature et un bouton lecture. A la fin de la video, un ecran d achat remplace les suggestions YouTube. -->
       <div class="vente-video" data-video="USRZ7Hl8Jg8" style="--i: 5">
@@ -79,6 +81,7 @@
     <section class="vente-bloc" aria-labelledby="probleme-titre">
       <p class="vente-secteur" aria-hidden="true">S1</p>
       <h2 id="probleme-titre">Tu fais tout ce qu’on t’a dit. Le chrono ne bouge pas.</h2>
+      <p>Tu rentres du circuit avec l’impression de tourner en rond. Et tu te demandes ce que font de différent ceux qui passent devant.</p>
       <p>Tu as sûrement entendu les trois mêmes conseils au bord de la piste. Freine plus tard. Braque plus fort. Suis la trajectoire idéale.</p>
       <p>Ce sont justement eux qui te ralentissent.</p>
       <ol class="vente-mythes">
@@ -116,10 +119,41 @@
         <li>Les 10 fondements du pilotage karting, réunis dans le dernier chapitre.</li>
       </ul>
       <p>{{guide.chapitres}} chapitres, {{guide.pages}} pages. Le livre part de zéro : comment un kart tourne, ce que font tes mains, ce que fait ton pied. Il sert autant si tu débutes que si tu roules depuis des années et que ton chrono ne bouge plus.</p>
+      <p>Voilà la couverture et deux pages, telles qu’elles sont dans le livre.</p>
+      <ul class="vente-apercu" tabindex="0" aria-label="Trois pages du livre">
+        <li>
+          <figure>
+            <picture><source type="image/webp" srcset="/guide/couverture-640.webp"><img src="/guide/couverture-640.png" width="640" height="906" loading="lazy" decoding="async" alt="Couverture du livre {{guide.titre}}, par {{marque.auteur}} : {{guide.chapitres}} chapitres, {{guide.chapitres}} virages, un circuit"></picture>
+            <figcaption>La couverture</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <picture><source type="image/webp" srcset="/guide/page-03.webp"><img src="/guide/page-03.png" width="640" height="906" loading="lazy" decoding="async" alt="Page 11 du livre : le transfert de masse au freinage et au relâché de frein, schéma du chapitre 02"></picture>
+            <figcaption>Page 11 · le transfert de masse</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <picture><source type="image/webp" srcset="/guide/page-05.webp"><img src="/guide/page-05.png" width="640" height="906" loading="lazy" decoding="async" alt="Page 19 du livre : le freinage dégressif, schéma de la pression de frein et de la fenêtre de rotation"></picture>
+            <figcaption>Page 19 · le freinage dégressif</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <section class="vente-bloc" aria-labelledby="plan-titre">
+      <p class="vente-secteur" aria-hidden="true">S4</p>
+      <h2 id="plan-titre">Comment t’en servir</h2>
+      <ol class="vente-etapes">
+        <li>Après l’achat, fais le diagnostic gratuit : 25 questions sur ta façon de piloter. Il te dit par quels chapitres commencer.</li>
+        <li>Lis ces chapitres ce soir, puis le reste dans l’ordre du virage.</li>
+        <li>À ta prochaine session, travaille une seule chose, avec l’exercice qui va avec.</li>
+      </ol>
     </section>
 
     <section class="vente-bloc" aria-labelledby="lecteurs-titre">
-      <p class="vente-secteur" aria-hidden="true">S4</p>
+      <p class="vente-secteur" aria-hidden="true">S5</p>
       <h2 id="lecteurs-titre">Ce que m’ont écrit des lecteurs</h2>
       <div class="vente-quotes">
         <blockquote>
@@ -139,12 +173,29 @@
     </section>
 
     <section class="vente-bloc" aria-labelledby="offre-titre" data-suivi="prix">
-      <p class="vente-secteur" aria-hidden="true">S5</p>
+      <p class="vente-secteur" aria-hidden="true">S6</p>
       <h2 id="offre-titre">Ce que tu reçois pour {{guide.prix_affiche}}</h2>
-      <ul class="liste liste-coches">
-        <li>Le livre digital : {{guide.pages}} pages, {{guide.chapitres}} chapitres, à lire sur ton téléphone, ta tablette ou ton ordinateur.</li>
-        <li>Les schémas, et 6 exercices pour ta prochaine session.</li>
-        <li>Mon tableur de réglages : tu notes ce que tu changes sur le kart, le livre t’explique pourquoi ça marche.</li>
+      <ul class="vente-paquet">
+        <li>
+          <p class="vente-paquet-nom">Le livre digital</p>
+          <p>{{guide.pages}} pages, {{guide.chapitres}} chapitres, le virage dans l’ordre où il se joue. À lire sur ton téléphone, ta tablette ou ton ordinateur.</p>
+        </li>
+        <li>
+          <p class="vente-paquet-nom">Le programme de ta prochaine session</p>
+          <p>6 exercices à faire en piste, et les schémas qui les expliquent.</p>
+        </li>
+        <li>
+          <p class="vente-paquet-nom">Ton tableur de réglages</p>
+          <p>Tu notes ce que tu changes sur le kart, le livre t’explique pourquoi ça marche.</p>
+        </li>
+        <li>
+          <p class="vente-paquet-nom">Ton prix lecteur pour l’analyse de ton onboard</p>
+          <p>{{equitable.debrief_lecteur.prix_affiche}} au lieu de {{debrief.prix_affiche}}, si un jour tu veux que je regarde ta vidéo.</p>
+        </li>
+        <li>
+          <p class="vente-paquet-nom">{{guide.garantie_nom}}</p>
+          <p><span class="insecable">{{guide.garantie_jours}} jours</span> pour l’essayer en piste.</p>
+        </li>
       </ul>
       <p>Moins cher qu’un seul pneu de kart. Et contrairement au pneu, ça ne s’use pas : tu le relis avant chaque roulage.</p>
       <div class="vente-action">
@@ -157,19 +208,19 @@
     </section>
 
     <section class="vente-bloc" aria-labelledby="hesite-titre">
-      <p class="vente-secteur" aria-hidden="true">S6</p>
+      <p class="vente-secteur" aria-hidden="true">S7</p>
       <h2 id="hesite-titre">Si tu hésites à payer en ligne</h2>
       <p>Acheter à quelqu’un que tu ne connais que par ses vidéos, je comprends que ça fasse réfléchir. Alors voilà exactement ce qui se passe quand tu cliques.</p>
       <div class="vente-rassure">
         <p>Tu arrives sur une page de paiement Stripe. C’est Stripe qui gère ta carte : moi, je ne vois jamais ton numéro. Tu paies {{guide.prix_affiche}} une fois. Il n’y a pas d’abonnement derrière, et tu n’as pas de compte à créer.</p>
         <p>Juste après, une page te donne le livre et le tableur, et je te les envoie aussi par email. Tu reçois le reçu Stripe en même temps.</p>
-        <p>Si tu le lis et que ça ne t’apporte rien, tu m’écris dans les <span class="insecable">{{garantie_jours}} jours</span> et je te rembourse. Je ne te demande pas pourquoi, et il n’y a pas de formulaire à remplir. Cette garantie s’ajoute à tes droits légaux.</p>
+        <p>Et tu as <span class="insecable">{{guide.garantie_jours}} jours</span> pour l’essayer, le temps d’aller rouler. Si ça ne t’apporte rien, tu m’écris et je te rembourse. Je ne te demande pas pourquoi, et il n’y a pas de formulaire à remplir. Cette garantie s’ajoute à tes droits légaux.</p>
         <p>Une question avant, un souci après ? Écris-moi à <a href="mailto:{{contact.email}}">{{contact.email}}</a> : c’est moi qui réponds, sous <span class="insecable">{{delais.reponse_email_h}} h</span>. Mon entreprise est déclarée en France ({{legal.editeur}}, SIREN {{legal.siren}}), tout est dans les <a href="{{routes.mentions}}">mentions légales</a>.</p>
       </div>
     </section>
 
     <section class="vente-bloc" aria-labelledby="auteur-titre">
-      <p class="vente-secteur" aria-hidden="true">S7</p>
+      <p class="vente-secteur" aria-hidden="true">S8</p>
       <h2 id="auteur-titre">Qui l’a écrit</h2>
       <p>Moi, Clément. Je n’ai eu ni mécano ni team : tout ce que je sais, je l’ai appris seul, et j’ai passé des années à ne pas comprendre pourquoi mon tour d’avant était meilleur.</p>
       <p>Ce livre, c’est celui que j’aurais voulu lire à ce moment-là. Je ne peux pas te promettre un chrono, personne d’honnête ne le peut. Ce que tu auras en le fermant, c’est une idée claire de ce que tu dois travailler.</p>
@@ -177,7 +228,7 @@
     </section>
 
     <section class="vente-bloc" aria-labelledby="questions-titre">
-      <p class="vente-secteur" aria-hidden="true">S8</p>
+      <p class="vente-secteur" aria-hidden="true">S9</p>
       <h2 id="questions-titre">Trois questions qu’on me pose</h2>
       <div class="faq">
         <details>
@@ -198,12 +249,14 @@
     <section class="vente-bloc" aria-labelledby="final-titre">
       <p class="vente-secteur" aria-hidden="true">Arrivée</p>
       <h2 id="final-titre">Tu le lis ce soir, tu l’essaies à ta prochaine session.</h2>
-      <p>Tu peux aussi faire dix sessions de plus en espérant que ça vienne. Le livre te fait gagner ce temps-là.</p>
+      <p>Imagine sortir de piste en sachant pourquoi ton meilleur tour était le meilleur, et quoi faire pour le refaire.</p>
+      <p>Tu peux aussi faire dix sessions de plus en espérant que ça vienne. Une seule journée de roulage te coûte déjà plus cher que ce livre.</p>
+      <p>{{guide.phrase_saison}}</p>
       <div class="vente-action">
         <a class="bouton bouton-principal bouton-large" href="{{guide.aller}}" data-cta="vente-bas" data-zone="final">Je comprends mes bons tours <span class="chrono">{{guide.prix_affiche}}</span></a>
         <ul class="vente-points">
           <li>Paiement sécurisé par Stripe</li>
-          <li>Remboursé sous <span class="insecable">{{garantie_jours}} jours</span> si ça ne t’apporte rien</li>
+          <li>{{guide.garantie_nom}} : <span class="insecable">{{guide.garantie_jours}} jours</span> pour l’essayer</li>
         </ul>
         <span class="bouton-cgv">En commandant, tu acceptes les <a href="{{routes.cgv}}">CGV</a>.</span>
       </div>

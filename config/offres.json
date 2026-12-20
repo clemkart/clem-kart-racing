@@ -26,7 +26,13 @@
     },
     "aller": "/aller/guide",
     "merci": "/merci-guide",
-    "resume_ligne": "Livre digital · 59 pages · 13 chapitres · Accès immédiat"
+    "resume_ligne": "Livre digital · 59 pages · 13 chapitres · Accès immédiat",
+    "garantie_jours": 30,
+    "garantie_nom": "Garantie prochaine session",
+    "garantie_courte": "Garantie 30 jours, en plus de tes droits légaux",
+    "garantie_note": "Decision de Clement du 08/12/2026 : le livre passe a 30 jours (le temps d aller rouler), sans condition ni justification. garantie_jours (7) reste pour l analyse d onboard et le plan d action. A changer en meme temps : CGV article 9.3 et cgv.pdf, Stripe (case a cocher, memo de facture, textes des liens du livre), Gumroad, tableur gratuit (cellule A22), Digital product/PRIX-DU-GUIDE.md section 7.",
+    "phrase_saison": "L’hiver, tu as le temps de lire. Au printemps, tu mets en pratique.",
+    "phrase_saison_note": "Phrase de saison du dernier bloc de /livre (raison honnete d acheter maintenant). A changer a la reprise de la saison, vers mars : par exemple « Entre deux roulages, c est le moment de comprendre. »"
   },
   "debrief": {
     "titre": "Analyse de ton onboard",
@@ -180,8 +186,8 @@
   },
   "textes": {
     "garantie_courte": "Garantie 7 jours, en plus de tes droits légaux",
-    "garantie_longue": "Garantie 7 jours, en plus de tes droits légaux. Tu lis. Si ça ne t’apporte rien, un email dans les 7 jours et je te rembourse. Sans justification, sans formulaire.",
-    "sous_bouton_guide": "Livre digital · Téléchargement immédiat · Garantie 7 jours",
+    "garantie_longue": "Garantie 30 jours sur le livre, en plus de tes droits légaux. Essaie-le à ta prochaine session. Si ça ne t’apporte rien, un email dans les 30 jours et je te rembourse. Sans justification, sans formulaire.",
+    "sous_bouton_guide": "Livre digital · Téléchargement immédiat · Garantie 30 jours",
     "confiance": "Paiement sécurisé par Stripe · Garantie 7 jours en plus de tes droits légaux · Débrief livré sous 72 h"
   },
   "contact": {

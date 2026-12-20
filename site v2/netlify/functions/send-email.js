@@ -225,7 +225,7 @@ function postScriptumGuide(accroche, campagne) {
           <tr>
             <td style="padding:22px 36px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.7;color:${C.muted};">
               <strong style="color:${C.text};">P.S.</strong> ${accroche}
-              ${OFFRES.guide.chapitres} chapitres, ${PRIX_GUIDE}, garantie ${OFFRES.garantie_jours} jours en plus de tes droits légaux.
+              ${OFFRES.guide.chapitres} chapitres, ${PRIX_GUIDE}, garantie ${OFFRES.guide.garantie_jours} jours en plus de tes droits légaux.
               <a href="${guideUrl(campagne)}" style="color:${C.text};text-decoration:underline;">Voir le livre</a>
             </td>
           </tr>`;

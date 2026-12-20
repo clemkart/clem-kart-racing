@@ -163,7 +163,7 @@ function relanceHtml(email, attribut) {
         <tr>
           <td style="padding:22px 36px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:${C.muted};">
             ${OFFRES.guide.format}, ${OFFRES.guide.pages} pages, ${OFFRES.lecteurs.phrase.charAt(0).toLowerCase() + OFFRES.lecteurs.phrase.slice(1)}.
-            ${PRIX_GUIDE}, accès immédiat, <strong style="color:${C.text};">garantie ${OFFRES.garantie_jours} jours</strong>, en plus de tes droits légaux.
+            ${PRIX_GUIDE}, accès immédiat, <strong style="color:${C.text};">garantie ${OFFRES.guide.garantie_jours} jours</strong>, en plus de tes droits légaux.
             Ce que tu lis ce soir, tu l'appliques à ta prochaine session.
           </td>
         </tr>

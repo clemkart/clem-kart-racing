@@ -99,7 +99,7 @@ const post = (body, ip = '1.2.3.4') => ({
   check('mail extrait : un seul lien de vente, vers /guide du site actif avec son UTM', JSON.stringify(liensVente(htmlExtrait)) === JSON.stringify([lienGuideExtrait]), JSON.stringify(liensVente(htmlExtrait)));
   check('mail extrait : prix = guide.prix_affiche de la config', htmlExtrait.includes(PRIX_GUIDE_HTML), PRIX_GUIDE_HTML);
   check('mail extrait : aucun autre prix que celui de la config', (htmlExtrait.match(/\d+,\d\d(&nbsp;|\s)*€/g) || []).every((p) => p === PRIX_GUIDE_HTML), JSON.stringify(htmlExtrait.match(/\d+,\d\d(&nbsp;|\s)*€/g)));
-  check('mail extrait : garantie = garantie_jours de la config, en plus des droits legaux', htmlExtrait.includes(`garantie ${OFFRES.garantie_jours}&nbsp;jours en plus de tes droits légaux`));
+  check('mail extrait : garantie = guide.garantie_jours de la config, en plus des droits legaux', htmlExtrait.includes(`garantie ${OFFRES.guide.garantie_jours}&nbsp;jours en plus de tes droits légaux`));
   check('mail extrait : nombre de chapitres lu dans la config', htmlExtrait.includes(`${OFFRES.guide.chapitres}&nbsp;chapitres`));
   check('mail extrait : le prix arrive apres la livraison (P.S. sous la signature)', htmlExtrait.indexOf(PRIX_GUIDE_HTML) > htmlExtrait.indexOf('fichiers joints à cet email') && htmlExtrait.indexOf(PRIX_GUIDE_HTML) > htmlExtrait.indexOf('Bonnes sessions'));
 
@@ -124,7 +124,7 @@ const post = (body, ip = '1.2.3.4') => ({
   check('magnet par defaut pose TABLEUR_ENVOYE', calls.filter((c) => c.method === 'PUT').pop().body.attributes.TABLEUR_ENVOYE !== undefined);
   check('mail tableur : jamais Stripe en direct, jamais Gumroad', !VENTE_DIRECTE.test(tabCall.body.htmlContent));
   check('mail tableur : un seul lien de vente, vers /guide avec son propre UTM', JSON.stringify(liensVente(tabCall.body.htmlContent)) === JSON.stringify([`${PAGE_GUIDE}?utm_source=email&utm_medium=livraison&utm_campaign=j0-tableur`]), JSON.stringify(liensVente(tabCall.body.htmlContent)));
-  check('mail tableur : prix et garantie lus dans la config', tabCall.body.htmlContent.includes(PRIX_GUIDE_HTML) && tabCall.body.htmlContent.includes(`garantie ${OFFRES.garantie_jours}&nbsp;jours`));
+  check('mail tableur : prix et garantie lus dans la config', tabCall.body.htmlContent.includes(PRIX_GUIDE_HTML) && tabCall.body.htmlContent.includes(`garantie ${OFFRES.guide.garantie_jours}&nbsp;jours`));
   check('mail tableur : replyTo = contact.email', tabCall.body.replyTo && tabCall.body.replyTo.email === OFFRES.contact.email);
   check('mail tableur : aucun emoji, aucun tiret cadratin', !EMOJI.test(tabCall.body.subject + tabCall.body.htmlContent) && !TIRETS.test(tabCall.body.subject + tabCall.body.htmlContent));
   check('mail tableur : piece jointe mise en avant', /fichiers joints à cet email/i.test(tabCall.body.htmlContent));
@@ -220,7 +220,7 @@ const post = (body, ip = '1.2.3.4') => ({
   check('relance : jamais Stripe en direct, jamais Gumroad', !VENTE_DIRECTE.test(mailExtrait.htmlContent) && !VENTE_DIRECTE.test(mailTableur.htmlContent));
   check('relance : prix = guide.prix_affiche de la config', mailExtrait.htmlContent.includes(PRIX_GUIDE_HTML) && mailExtrait.htmlContent.includes(`Découvrir le livre · ${PRIX_GUIDE_HTML}`), PRIX_GUIDE_HTML);
   check('relance : aucun autre prix que celui de la config', (mailExtrait.htmlContent.match(/\d+,\d\d(&nbsp;|\s)*€/g) || []).every((p) => p === PRIX_GUIDE_HTML), JSON.stringify(mailExtrait.htmlContent.match(/\d+,\d\d(&nbsp;|\s)*€/g)));
-  check('relance : garantie = garantie_jours de la config', mailExtrait.htmlContent.includes(`garantie ${OFFRES.garantie_jours}&nbsp;jours`) && /droits légaux/.test(mailExtrait.htmlContent));
+  check('relance : garantie = guide.garantie_jours de la config', mailExtrait.htmlContent.includes(`garantie ${OFFRES.guide.garantie_jours}&nbsp;jours`) && /droits légaux/.test(mailExtrait.htmlContent));
   check('relance : nombre de chapitres lu dans la config', mailExtrait.htmlContent.includes(`${OFFRES.guide.chapitres}&nbsp;chapitres`));
   check('relance : chiffre de lecteurs date de la config (jamais invente)', mailExtrait.htmlContent.toLowerCase().includes(OFFRES.lecteurs.phrase.toLowerCase()), OFFRES.lecteurs.phrase);
   check('relance : expediteur = contact.email de la config', mailExtrait.sender.email === OFFRES.contact.email, JSON.stringify(mailExtrait.sender));

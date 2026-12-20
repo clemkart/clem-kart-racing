@@ -117,7 +117,7 @@ pointe vers Stripe.
 
 PRODUITS (tout se paie sur Stripe, plus rien ne se vend sur Gumroad)
 1. Le guide « ${O.guide.titre} » : ${O.guide.format}, ${O.guide.pages} pages, ${O.guide.chapitres} chapitres,
-   ${O.guide.prix_affiche}, garantie ${O.garantie_jours} jours en plus des droits légaux. Vendu sur la page
+   ${O.guide.prix_affiche}, garantie ${O.guide.garantie_jours} jours en plus des droits légaux. Vendu sur la page
    ${O.routes.guide} du site ; le bouton d'achat passe par une porte interne (${O.guide.aller}) qui redirige
    vers Stripe, d'où l'événement stripe_click AVANT le paiement. Avant la V4 il se vendait sur Gumroad :
    ${O.lecteurs.nombre} ventes au ${O.lecteurs.date} (source : ${O.lecteurs.source}), ${O.lecteurs.phrase.toLowerCase()}.

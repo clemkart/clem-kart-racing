@@ -98,8 +98,39 @@
 .page-vente h2 + * { margin-top: var(--e-5); }
 .page-vente .vente-bloc p { color: var(--texte-2); }
 .page-vente .vente-bloc .liste li { color: var(--texte); }
-.page-vente .vente-bloc :is(.liste, .vente-etapes, .vente-quotes, .vente-rassure) + p,
-.page-vente .vente-bloc p + :is(.liste, .vente-etapes, .vente-rassure, .vente-quotes) { margin-top: var(--e-5); }
+.page-vente .vente-bloc :is(.liste, .vente-etapes, .vente-quotes, .vente-rassure, .vente-paquet) + p,
+.page-vente .vente-bloc p + :is(.liste, .vente-etapes, .vente-rassure, .vente-quotes, .vente-apercu, .vente-paquet) { margin-top: var(--e-5); }
+
+/* Apercu : la couverture et deux pages du livre, telles qu elles sont. Sur telephone, un rail
+   qu on fait glisser du pouce ; des 600 px, les trois cote a cote (ecart resserre a cote du panneau photo). */
+.page-vente .vente-apercu {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: var(--e-4);
+  margin: 0; padding: 0 0 var(--e-3);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+}
+.page-vente .vente-apercu li { scroll-snap-align: start; }
+.page-vente .vente-apercu figure { margin: 0; }
+.page-vente .vente-apercu img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--filet-fort); border-radius: 14px;
+  background: var(--fond-2); box-shadow: var(--ombre-objet);
+}
+.page-vente .vente-apercu figcaption {
+  margin-top: var(--e-3);
+  font-family: var(--police-mono); font-stretch: var(--largeur-mono);
+  font-size: var(--t-micro); letter-spacing: 0.04em; text-transform: uppercase; color: var(--texte-3);
+}
+.page-vente .vente-apercu:focus-visible { outline: 2px solid var(--texte); outline-offset: 4px; }
+@media (min-width: 900px) { .page-vente .vente-apercu { gap: var(--e-3); } }
+@media (min-width: 600px) {
+  .page-vente .vente-apercu { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
+}
+
+/* Ce que tu recois : chaque element nomme, son detail dessous, un filet entre les deux */
+.page-vente .vente-paquet { margin: 0; padding: 0; border-top: 1px solid var(--filet); }
+.page-vente .vente-paquet li { padding: var(--e-4) 0; border-bottom: 1px solid var(--filet); }
+.page-vente .vente-bloc .vente-paquet-nom { color: var(--texte); font-weight: var(--graisse-forte); }
+.page-vente .vente-bloc .vente-paquet p + p { margin-top: var(--e-1); }
 
 /* Etapes numerotees : le numero en mono, comme un tour chronometre */
 .page-vente .vente-etapes { display: grid; gap: var(--e-5); counter-reset: etape; }
