@@ -13,6 +13,7 @@ site-catalogue/*.xlsx
 # Dossiers generes par scripts/build.js : jamais commites, reconstruits a chaque build
 dist/
 site-catalogue-dist/
+lien-court-dist/
 # Worktrees et réglages locaux de Claude (chemins absolus vers des dossiers privés) : jamais commités,
 # à la racine comme dans « site v2/.claude/ ». Au rebase sur le main local (commit 8ed8e13),
 # fusionner les deux versions de ce fichier au lieu d'en choisir une.

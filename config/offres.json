@@ -158,6 +158,11 @@
   },
   "bio": {
     "cible": "/livre",
+    "court": {
+      "url": "https://clemkart.netlify.app",
+      "plateformes": { "/": "instagram", "/t": "tiktok", "/f": "facebook", "/y": "youtube" },
+      "note": "Adresse courte des bios (demande de Clement) : un mini site Netlify a part, ecrit par scripts/lien-court.js dans lien-court-dist/ et publie avec netlify-cli. Il ne contient que des renvois vers cible, avec utm_source et utm_medium=bio pour le tableau de bord. L adresse nue est celle d Instagram. Le site 1 garde son nom : le renommer couperait les liens deja donnes (emails, Stripe, livre). Un domaine (clemkart.fr) pourra etre branche plus tard sur ce mini site, sans rien changer d autre."
+    },
     "note": "Decision de Clement du 20/12/2026 : le lien de la bio mene droit a la page du livre, plus de page de liens au milieu (le chemin le plus court vers la page de vente). scripts/build.js ecrit /liens et /liens/ en 302 force vers cible : les liens deja donnes en bio, en story ou dans ManyChat arrivent sur le livre, la chaine de requete (utm_source, utm_content) suit. La page /liens reste dans les sources : mettre cible a vide la remet en ligne sans rien coder."
   },
   "apres_achat": {

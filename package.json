@@ -9,6 +9,7 @@
   "scripts": {
     "build": "node scripts/build.js",
     "build:site2": "node scripts/build.js --site2",
+    "build:court": "node scripts/lien-court.js",
     "test:prix": "node tests/run-prix.js",
     "test:fonts": "node tests/run-fonts.js",
     "test:gratuit": "node tests/run-emails.js",
