@@ -13,11 +13,11 @@ const RACINE = path.resolve(__dirname, '..', '..');
 const SITE = path.join(RACINE, 'site v2');
 const lire = (nom) => fs.readFileSync(path.join(SITE, nom), 'utf8');
 
-// Empreinte de cgv.pdf, version du 08/12/2026 (12 pages A4, garantie du livre passée à 30 jours, imprimée depuis
-// la page /cgv du site construit avec Edge sans interface).
+// Empreinte de cgv.pdf, version du 20/12/2026 (12 pages A4, garantie du livre passée à 30 jours, imprimée depuis
+// la page /cgv du site construit avec Edge sans interface, liens réécrits vers l'adresse publique du site).
 // Versions précédentes : 25/11/2026 (plan d'action ajouté), 24/09/2026 (7 pages, dossier pages-legales de la session Stripe).
 // Le PDF change : réimprimer la page /cgv du site construit, puis mettre à jour cette empreinte.
-const EMPREINTE_CGV_PDF = '06c08cae84f86aa79de7f5e5dc1011c4922697b424a91f5575c2f10f3dfe3c3c';
+const EMPREINTE_CGV_PDF = 'ba9eb4dcdbe54267a04d2f48d3ce349b1638b6f37569bba1ec0b21cd806e0dec';
 
 const PAGES = {
   'cgv.html': { route: 'routes.cgv', identite: ['{{legal.adresse}}', '{{legal.siren}}', '{{legal.registre}}', 'href="tel:{{legal.telephone_lien}}">{{legal.telephone}}</a>'], articles: 14 },
@@ -71,9 +71,10 @@ describe('pages légales', () => {
     assert.ok(cgv.includes('Garantie légale de conformité des contenus numériques'));
   });
 
-  it('cgv.pdf : copie octet pour octet de la version du 08/12', () => {
+  it('cgv.pdf : copie octet pour octet de la version du 20/12, sans lien vers une adresse locale', () => {
     const pdf = fs.readFileSync(path.join(SITE, 'cgv.pdf'));
     assert.equal(pdf.subarray(0, 5).toString('latin1'), '%PDF-');
     assert.equal(crypto.createHash('sha256').update(pdf).digest('hex'), EMPREINTE_CGV_PDF);
+    assert.ok(!/localhost|127\.0\.0\.1/.test(pdf.toString('latin1')), 'un lien du PDF mène à une adresse locale');
   });
 });
