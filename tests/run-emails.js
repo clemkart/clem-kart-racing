@@ -188,29 +188,30 @@ const post = (body, ip = '1.2.3.4') => ({
   // l'heure a laquelle tourne le test. Avec des entiers, l'age d'une date vieille de
   // N jours reste dans [N, N+1) quelle que soit l'heure, et le test est deterministe.
   const contacts = [
-    { email: 'extrait-7j@x.fr', attributes: { EXTRAIT_ENVOYE: dayISO(7) } },
-    { email: 'extrait-8j@x.fr', attributes: { EXTRAIT_ENVOYE: dayISO(8) } },
+    { email: 'extrait-14j@x.fr', attributes: { EXTRAIT_ENVOYE: dayISO(14) } },
+    { email: 'extrait-15j@x.fr', attributes: { EXTRAIT_ENVOYE: dayISO(15) } },
     { email: 'extrait-3j@x.fr', attributes: { EXTRAIT_ENVOYE: dayISO(3) } },
     { email: 'extrait-20j@x.fr', attributes: { EXTRAIT_ENVOYE: dayISO(20) } },
-    { email: 'tableur-seul@x.fr', attributes: { TABLEUR_ENVOYE: dayISO(7), SOURCE: 'tableur-reglages' } },
-    { email: 'historique@x.fr', attributes: {}, createdAt: new Date(Date.now() - 8 * DAY).toISOString() },
-    { email: 'deja-relance@x.fr', attributes: { EXTRAIT_ENVOYE: dayISO(8), RELANCE_GUIDE: dayISO(1) } },
-    { email: 'blackliste@x.fr', attributes: { EXTRAIT_ENVOYE: dayISO(8) }, emailBlacklisted: true },
+    { email: 'tableur-seul@x.fr', attributes: { TABLEUR_ENVOYE: dayISO(14), SOURCE: 'tableur-reglages' } },
+    { email: 'historique@x.fr', attributes: {}, createdAt: new Date(Date.now() - 15 * DAY).toISOString() },
+    { email: 'deja-relance@x.fr', attributes: { EXTRAIT_ENVOYE: dayISO(15), RELANCE_GUIDE: dayISO(1) } },
+    { email: 'blackliste@x.fr', attributes: { EXTRAIT_ENVOYE: dayISO(15) }, emailBlacklisted: true },
   ];
   reset(listResponder(contacts));
   await relance.handler();
   const sent = sentTo();
-  check('relance les 3 contacts servis dans la fenetre 7-9j', sent.length === 3, JSON.stringify(sent));
+  check('relance les 3 contacts servis dans la fenetre 14-16j', sent.length === 3, JSON.stringify(sent));
   check('contact historique sans attribut jamais relance', !sent.includes('historique@x.fr'));
   check('hors fenetre (3j et 20j) non relances', !sent.includes('extrait-3j@x.fr') && !sent.includes('extrait-20j@x.fr'));
   check('deja relance -> ignore', !sent.includes('deja-relance@x.fr'));
   check('blackliste -> ignore', !sent.includes('blackliste@x.fr'));
-  check('le plus ancien traite en premier', sent[0] === 'extrait-8j@x.fr', JSON.stringify(sent));
+  check('le plus ancien traite en premier', sent[0] === 'extrait-15j@x.fr', JSON.stringify(sent));
 
   // Le point critique : chacun reçoit un texte qui parle de CE QU IL A recu.
   const mailDe = (adr) => calls.find((c) => c.url.includes('/smtp/email') && c.body.to[0].email === adr).body;
-  const mailExtrait = mailDe('extrait-7j@x.fr');
+  const mailExtrait = mailDe('extrait-14j@x.fr');
   const mailTableur = mailDe('tableur-seul@x.fr');
+  check('relance J+14 : code promo PILOTE3 dans le mail', /PILOTE3/.test(mailExtrait.htmlContent));
   check('relance extrait : parle de l extrait', /extrait de mon livre/i.test(mailExtrait.htmlContent));
   check('relance extrait : ne pretend pas avoir envoye le tableur', !/tu as reçu mon tableur/i.test(mailExtrait.htmlContent));
   check('relance tableur : parle du tableur', /tu as reçu mon tableur/i.test(mailTableur.htmlContent));
@@ -246,7 +247,7 @@ const post = (body, ip = '1.2.3.4') => ({
   check('liste vide -> aucun envoi', sentTo().length === 0);
 
   // pagination : 500 contacts eligibles -> plafond respecte
-  const many = Array.from({ length: 500 }, (_, i) => ({ email: `p${i}@x.fr`, attributes: { EXTRAIT_ENVOYE: dayISO(7.5) } }));
+  const many = Array.from({ length: 500 }, (_, i) => ({ email: `p${i}@x.fr`, attributes: { EXTRAIT_ENVOYE: dayISO(14.5) } }));
   reset((url, o) => {
     if (url.includes('/contacts/attributes/')) return { ok: false, status: 400, text: 'Attribute already exist' };
     if (url.includes('/contacts/lists/')) return { ok: true, status: 200, json: { contacts: url.includes('offset=0') ? many : [] } };
@@ -382,8 +383,8 @@ const post = (body, ip = '1.2.3.4') => ({
   const dejaCorrige = (h) => typeof h === 'string' && typographier(h) === h;
   check('mail extrait : corps deja corrige (aucune espace simple avant : ; ? !)', dejaCorrige(htmlExtrait) && htmlExtrait.includes('&nbsp;:'));
   check('mail tableur : corps deja corrige', dejaCorrige(tabCall.body.htmlContent));
-  check('relance J+7 : corps deja corrige', dejaCorrige(mailExtrait.htmlContent) && dejaCorrige(mailTableur.htmlContent) && mailExtrait.htmlContent.includes('&nbsp;:'));
-  check('relance J+7 : l objet reste du texte brut (aucune entite HTML)', !/&nbsp;/.test(mailExtrait.subject + mailTableur.subject));
+  check('relance J+14 : corps deja corrige', dejaCorrige(mailExtrait.htmlContent) && dejaCorrige(mailTableur.htmlContent) && mailExtrait.htmlContent.includes('&nbsp;:'));
+  check('relance J+14 : l objet reste du texte brut (aucune entite HTML)', !/&nbsp;/.test(mailExtrait.subject + mailTableur.subject));
   check('liens intacts : UTM et desinscription sans insecable', !/href="[^"]*&nbsp;/.test(htmlExtrait + mailExtrait.htmlContent));
   reset();
   r = await desinsc.handler({ httpMethod: 'GET', path: '/x', queryStringParameters: { e: 'a@b.fr', t: tok('a@b.fr') } });
